@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kuan's website.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Courier+Prime&family=Miss+Fajardose&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal, a little silly — a desk covered in polaroids
+   COLOUR: paper white #FBFBFC, ink navy #2F3557, dusk lavender for the chat
+   TYPE: Geist body, Courier Prime labels, Miss Fajardose script */
+:root{--paper:#FBFBFC;--ink:#2F3557;--soft:#8A8FA8;--pill:rgba(232,233,238,.82);--card:#fff;--panel:#F1F1F4;--ease:cubic-bezier(.22,1,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Geist,"Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:"Courier Prime",ui-monospace,monospace}
+.script{font-family:"Miss Fajardose",cursive;font-weight:400}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* ---------- top bar ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px 16px;pointer-events:none}
+header>*{pointer-events:auto}
+.grp{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:40px;background:var(--pill);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:500;transition:transform .3s var(--ease),background .3s}
+.pill:hover{transform:translateY(-1px);background:rgba(222,224,232,.95)}
+.pill svg{width:13px;height:13px}
+.logo{position:absolute;left:50%;transform:translateX(-50%);font-size:44px;line-height:1;color:var(--ink);padding:0 8px}
+.music{padding:0 14px 0 4px;width:132px;overflow:hidden}
+.disc{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,#b9bdd3 4px 6px,#d9dbe6 7px,#c4c7d9 12px,#e4e5ee 15px)}
+.music.on .disc{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tick{flex:1;overflow:hidden;white-space:nowrap;color:var(--soft);font-size:12px;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.tick span{display:inline-block;padding-left:100%;animation:mq 7s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* ---------- intro ---------- */
+.intro{max-width:600px;margin:0 auto;padding:clamp(150px,22vh,230px) 24px 0;font-size:16.5px;line-height:1.6}
+.intro p+p{margin-top:14px}
+.make{position:relative;margin-top:40px;text-align:center;overflow-x:clip}
+.make .lbl{display:block;font-size:14px;color:var(--soft);margin-bottom:14px;position:relative;z-index:0}
+
+/* ---------- fanned polaroids ---------- */
+.fan{position:relative;height:clamp(300px,30vw,420px);max-width:1300px;margin:0 auto}
+.pol{position:absolute;left:50%;top:0;width:clamp(150px,15.5vw,230px);padding:10px 10px 0;background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(47,53,87,.06),0 12px 30px rgba(47,53,87,.12);transform-origin:50% 100%;transition:transform .6s var(--ease),box-shadow .4s;cursor:pointer;text-align:left}
+.pol .ph{display:block;position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#e9eaf0}
+.pol .ph.wide{aspect-ratio:4/3}
+.pol img,.pol video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pol .cap{display:block;font-size:12.5px;padding:9px 2px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pol:hover,.pol:focus-visible{box-shadow:0 2px 4px rgba(47,53,87,.08),0 26px 50px rgba(47,53,87,.22);z-index:30!important}
+
+/* ---------- talk 2 me ---------- */
+.dusk{background:linear-gradient(180deg,var(--paper) 0%,#E7E8EF 18%,#B9BED3 58%,#7E87AA 100%);padding:0 20px 90px;margin-top:-90px}
+.talk{position:relative;z-index:2;max-width:620px;margin:0 auto;border-radius:44px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 30px 60px rgba(47,53,87,.12)}
+.talk h2{font-weight:400;font-size:15px;letter-spacing:.3em;text-align:center;padding:30px 0 22px;color:#6F7594;border-bottom:1px solid rgba(255,255,255,.55)}
+.log{height:330px;overflow:auto;padding:20px 18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{display:flex;align-items:flex-end;gap:10px;max-width:84%;animation:pop .45s var(--ease) both}
+.msg img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.msg p{background:#fff;border-radius:18px;padding:9px 14px;font-size:14.5px;line-height:1.45;box-shadow:0 2px 8px rgba(47,53,87,.06)}
+.msg.me{align-self:flex-end}.msg.me p{background:var(--ink);color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px 16px}
+.ic{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(47,53,87,.55);display:flex;align-items:center;justify-content:center;color:#fff}
+.ic svg{width:16px;height:16px}
+.bar form{flex:1;display:flex}
+.bar input{flex:1;height:40px;border-radius:20px;border:0;background:rgba(47,53,87,.38);color:#fff;padding:0 16px;font:inherit;font-size:14px;outline:none}
+.bar input::placeholder{color:rgba(255,255,255,.85)}
+.bar input:focus{background:rgba(47,53,87,.55)}
+.note{text-align:center;font-size:12px;color:rgba(255,255,255,.9);padding-bottom:18px}
+
+/* ---------- work ---------- */
+.work{max-width:1360px;margin:0 auto;padding:60px clamp(20px,5vw,72px) 40px}
+.tags{display:flex;flex-wrap:wrap;gap:6px 0;font-size:15px;color:var(--soft);margin-bottom:56px}
+.tags button{color:var(--soft);padding:2px 0}.tags button.on{color:var(--ink)}
+.tags i{font-style:normal;padding:0 9px;opacity:.6}
+.proj{margin-bottom:110px}
+.proj.hide{display:none}
+.ph-t{font-size:15px;color:var(--soft);margin-bottom:8px}.ph-t b{font-weight:400;color:var(--soft)}
+.ph-d{font-size:17px;line-height:1.55;max-width:900px;margin-bottom:26px}
+.ph-d a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;gap:18px;margin:-12px 0 24px;font-size:13px}.links a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}.links a:hover{color:var(--ink)}
+.panels{display:grid;gap:12px}
+.panel{position:relative;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:clamp(18px,3vw,48px)}
+.panel img,.panel video{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(47,53,87,.14)}
+.panel .lab{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--soft)}
+.g-curio{grid-template-columns:1.9fr 1fr}.g-curio .stack{display:grid;gap:12px}
+.g-gds{grid-template-columns:1fr 1fr}.g-gds .panel:first-child{grid-column:1/-1}
+.soon{min-height:280px;flex-direction:column;gap:6px;color:var(--soft);font-size:14px}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.mini{background:var(--panel);border-radius:10px;padding:22px 22px 26px}
+.mini b{display:block;font-weight:500;font-size:16px;margin-bottom:6px}.mini span{font-size:13px;color:var(--soft)}.mini p{font-size:14.5px;line-height:1.5;margin-top:10px}
+
+/* ---------- footer ---------- */
+footer{padding:140px clamp(20px,5vw,72px) 26px;max-width:1360px;margin:0 auto}
+.sigrow{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.big{font-size:clamp(90px,15vw,230px);line-height:.9;color:#8E93AE;white-space:nowrap}
+.flinks{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:14px;color:var(--soft);letter-spacing:.08em;padding-bottom:20px}
+.flinks a:hover{color:var(--ink)}
+.fbot{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:80px;font-size:13px;letter-spacing:.08em;color:var(--soft);text-transform:uppercase}
+.fbot span:nth-child(2){text-align:center}.fbot span:last-child{text-align:right}
+.fbot b{font-weight:400;color:var(--ink)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(251,251,252,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:5vw;cursor:zoom-out}
+.lb.on{display:flex}.lb img,.lb video{max-width:100%;max-height:90vh;border-radius:12px;box-shadow:0 30px 80px rgba(47,53,87,.25)}
+.zoom{cursor:zoom-in}
+
+@media (max-width:760px){
+  header{padding:12px}.pill{height:34px;padding:0 12px;font-size:12px}.hide-s{display:none}.logo{font-size:36px}
+  .music{width:44px;padding:0 4px}.music .tick{display:none}
+  .fan{height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 40px}
+  .pol{position:relative;left:auto;flex:none;width:62vw;max-width:260px;scroll-snap-align:center;transform:rotate(calc(var(--r)*.35))!important}
+  .panel{padding:14px 14px 34px}
+  .dusk{margin-top:0}
+  .g-curio,.g-gds{grid-template-columns:1fr}
+  .sigrow{flex-direction:column;align-items:flex-start}.flinks{align-items:flex-start}
+  .fbot{grid-template-columns:1fr;gap:6px}.fbot span{text-align:left!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="grp">
+    <a class="pill" href="#talk">contact</a>
+    <a class="pill hide-s" href="#work"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 14 6c0 4.4-6 8-6 8z"/></svg>working &amp; playing</a>
+  </div>
+  <a class="logo script" href="#" aria-label="kuan, back to top">kuan</a>
+  <div class="grp">
+    <span class="pill hide-s">kuala lumpur</span>
+    <button class="pill music" id="music" type="button" aria-pressed="false" aria-label="Play a little tune"><span class="disc"></span><span class="tick" aria-hidden="true"><span>click to listen ♪ ♫ ♪ click to listen ♪ ♫</span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <p>hello there! I'm kuan.</p>
+  <p>I'm a UI/UX and AI product designer finishing at Taylor's University. I like turning messy AI settings and scattered feedback into interfaces people actually enjoy — and I make games on the side, because play is how I think.</p>
+</section>
+
+<section class="make" aria-label="What I make">
+  <span class="lbl">what i • make</span>
+  <div class="fan" id="fan"></div>
+</section>
+
+<section class="dusk" id="talk">
+  <div class="talk">
+    <h2 class="mono">TALK 2 ME</h2>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="bar">
+      <a class="ic" href="https://github.com/qiankuanggg-eng" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.7.5 1.4v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg></a>
+      <a class="ic" href="mailto:qiankuanggg@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 3h14v10H1zM2 4v.3l6 4 6-4V4z"/></svg></a>
+      <form id="chat"><label class="sr" for="say" style="position:absolute;left:-9999px">Message</label><input id="say" autocomplete="off" placeholder="chat with me!" maxlength="400"></form>
+    </div>
+    <div class="note">sending opens your email app, so it really reaches me</div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-label="My work">
+  <div class="tags" id="tags">
+    <button type="button" class="on" data-f="all">my work</button><i>•</i><button type="button" data-f="ai">ai product</button><i>•</i><button type="button" data-f="games">games</button><i>•</i><button type="button" data-f="hardware">hardware</button><i>•</i><button type="button" data-f="tools">tools</button><i>•</i><button type="button" data-f="apps">apps &amp; web</button>
+  </div>
+
+  <article class="proj" data-k="ai" id="p-gateway">
+    <div class="ph-t">AIGateHub ✦ ai product</div>
+    <p class="ph-d">One endpoint and one key for every AI model, with the cost under control. I designed the pain-point landing page and a console for usage, model routing, API keys and prepaid balance — then built it with Figma Make. Demo for now: replies are mocked.</p>
+    <div class="links"><a href="https://github.com/qiankuanggg-eng/aigatehub-next" target="_blank" rel="noopener">github ↗</a></div>
+    <div class="panels"><div class="panel soon"><span class="mono">screens coming soon</span><span>landing · console · api keys</span></div></div>
+  </article>
+
+  <article class="proj" data-k="ai hardware" id="p-pebbo">
+    <div class="ph-t">Pebbo ✦ ai companion robot</div>
+    <p class="ph-d">A desk robot for the whole family: its face is a screen, it looks at you, nods, and chats in natural Chinese. Parents living alone get reminders and an easy line to their children. The face and brain are already a working browser prototype — camera tracking on-device, moods, pats and pokes, DeepSeek chat with memory — and the hardware is next. <a href="pebbo.html">Take it apart, part by part →</a></p>
+    <div class="panels g-curio">
+      <div class="panel"><a href="pebbo.html" aria-label="Open the Pebbo page"><img src="img/pebbo-hero.webp" alt="Pebbo concept render: cream robot with a mint screen face" loading="lazy"></a><span class="lab">concept render (ai-generated)</span></div>
+      <div class="stack">
+        <div class="panel"><video class="zoom" src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pebbo browser prototype following a face"></video><span class="lab">browser prototype</span></div>
+        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo/face.webp" alt="Pebbo's face" loading="lazy" style="max-width:62%;margin:auto;box-shadow:none"></a><span class="lab">teardown →</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj" data-k="games" id="p-curio">
+    <div class="ph-t">Weird Curio Shop 怪奇小店 ✦ game design &amp; ui</div>
+    <p class="ph-d">A hand-drawn deckbuilder about running a very strange shop at night. Seven shopkeepers, five factions of odd customers and a joke on every card; in simulation every keeper's average placement lands between 4.2 and 4.7, so none clearly dominates. The ink-and-paper UI kit was generated with GPT in one consistent style, then sliced for the web and Cocos versions.</p>
+    <div class="panels g-curio">
+      <div class="panel"><video class="zoom" src="img/curio-play.mp4" poster="img/curio-play-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Weird Curio Shop gameplay"></video><span class="lab">gameplay</span></div>
+      <div class="stack">
+        <div class="panel"><img class="zoom" src="img/curio-keepers.webp" alt="Seven shopkeepers slide" loading="lazy"><span class="lab">keepers</span></div>
+        <div class="panel"><img class="zoom" src="img/curio-uikit.webp" alt="Hand-drawn UI kit slide" loading="lazy"><span class="lab">ui kit</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj" data-k="games" id="p-magic">
+    <div class="ph-t">Small Magic ✦ webcam spell game</div>
+    <p class="ph-d">Cast spells with your real hands: the webcam reads hand signs in the browser and a low-poly world answers with fire, ice spikes, wind, lightning and a manga-style blast. A remake of a hand-gesture magic demo I loved, rebuilt for the web and tuned to recognise gestures faster — it runs on an iPad too.</p>
+    <div class="links"><a href="https://qiankuanggg-eng.github.io/small-magic/" target="_blank" rel="noopener">play it ↗</a></div>
+    <div class="panels"><div class="panel"><video class="zoom" src="img/magic-play.mp4" poster="img/magic-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Small Magic gameplay recorded on an iPad"></video><span class="lab">recorded on ipad</span></div></div>
+  </article>
+
+  <article class="proj" data-k="tools games" id="p-gds">
+    <div class="ph-t">Game Designer Studio ✦ open-source tool, 200+ stars</div>
+    <p class="ph-d">A local-first balancing workbench: seeded batch fights with 95% confidence intervals, so you know whether a number change actually worked. Guardian vs Assassin sat at a 100% win rate; one true-damage mechanic brought it to 68.6% without touching any other matchup.</p>
+    <div class="links"><a href="https://qiankuanggg-eng.github.io/game-designer-studio/" target="_blank" rel="noopener">live demo ↗</a><a href="https://github.com/qiankuanggg-eng/game-designer-studio" target="_blank" rel="noopener">github ↗</a></div>
+    <div class="panels g-gds">
+      <div class="panel"><img class="zoom" src="img/gds-analytics.webp" alt="Analytics with win rates and confidence intervals" loading="lazy"><span class="lab">analytics</span></div>
+      <div class="panel"><img class="zoom" src="img/gds-combat.webp" alt="1,000-battle combat results" loading="lazy"><span class="lab">combat lab</span></div>
+      <div class="panel"><img class="zoom" src="img/gds-dashboard.webp" alt="Dashboard" loading="lazy"><span class="lab">dashboard</span></div>
+    </div>
+  </article>
+
+  <article class="proj" data-k="apps games" id="p-more">
+    <div class="ph-t">more ✦ screens on the way</div>
+    <div class="more">
+      <div class="mini" data-k="apps"><b>Mood</b><span>mobile · location-based</span><p>Nearby posts, place ratings, reviews and a 3D globe in one discovery flow.</p></div>
+      <div class="mini" data-k="apps"><b>SettleIn</b><span>group project · app</span><p>Nearby help and second-hand trading for students, guided by a yellow snake mascot.</p></div>
+      <div class="mini" data-k="games"><b>Oath of the Throne</b><span>games · unity</span><p>Pixel character animation and layered side-scrolling scenes.</p></div>
+      <div class="mini" data-k="games"><b>Late-Tang wuxia roguelite</b><span>games · in progress</span><p>A dark wuxia roguelite heading for Steam.</p></div>
+      <div class="mini" data-k="apps"><b>Walkmates</b><span>web</span><p>Find dog-walking buddies, matched by how outgoing you and your dog are.</p></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <div class="sigrow">
+    <div class="big script" aria-hidden="true">Qiankuan Gu</div>
+    <div class="flinks mono"><a href="https://github.com/qiankuanggg-eng" target="_blank" rel="noopener">GITHUB [1]</a><a href="mailto:qiankuanggg@gmail.com">EMAIL [2]</a><a href="#talk">CHAT [3]</a></div>
+  </div>
+  <div class="fbot mono"><span><b>Thanks</b> for visiting!</span><span id="visits">your 1st visit :)</span><span>coded by me &amp; claude</span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"></div>
+
+<script>
+/* ---------- polaroids: swap freely ---------- */
+const CARDS=[
+  {img:'img/gds-combat.webp',cap:'1,000 fights, one click',go:'p-gds',wide:1},
+  {img:'img/curio-keepers.webp',cap:'seven shopkeepers',go:'p-curio',wide:1},
+  {vid:'img/magic-play.mp4',poster:'img/magic-poster.webp',cap:'spells with my hands',go:'p-magic'},
+  {img:'img/me-cliff.webp',cap:'views i chase'},
+  {vid:'img/curio-play.mp4',poster:'img/curio-play-poster.webp',cap:'a shop open only at night',go:'p-curio'},
+  {img:'img/pebbo-hero.webp',cap:'pebbo, my robot',go:'p-pebbo',wide:1},
+  {img:'img/curio-uikit.webp',cap:'a hand-drawn ui kit',go:'p-curio',wide:1},
+  {img:'img/gds-analytics.webp',cap:'balance, measured',go:'p-gds',wide:1},
+  {img:'img/curio-raven.webp',cap:'the night shop',go:'p-curio',wide:1}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fan=document.getElementById('fan');
+const n=CARDS.length,mid=(n-1)/2;
+const layout=CARDS.map((c,i)=>{const d=i-mid;return{x:d*12.2,y:Math.abs(d)*14+(i%2?18:0),r:d*4.2+(i%3-1)*3.5,z:10-Math.round(Math.abs(d))+(i%2)};});
+CARDS.forEach((c,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='pol';
+  const ph=document.createElement('span');ph.className='ph'+(c.wide?' wide':'');
+  if(c.vid){const v=document.createElement('video');v.src=c.vid;v.poster=c.poster;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=!reduce;v.setAttribute('playsinline','');ph.append(v);}
+  else{const im=document.createElement('img');im.src=c.img;im.alt='';im.loading=i<5?'eager':'lazy';ph.append(im);}
+  const cap=document.createElement('span');cap.className='cap';cap.textContent=c.cap;
+  b.append(ph,cap);b.setAttribute('aria-label',c.cap+(c.go?' — open project':' — enlarge photo'));
+  const L=layout[i];b.style.setProperty('--r',L.r+'deg');b.style.zIndex=L.z;
+  b.dataset.t=`translateX(calc(-50% + ${L.x}vw)) translateY(${L.y}px) rotate(${L.r}deg)`;
+  b.style.transform=reduce?b.dataset.t:`translateX(-50%) translateY(120px) rotate(0deg) scale(.8)`;b.style.opacity=reduce?1:0;
+  b.onmouseenter=()=>{if(innerWidth>760)b.style.transform=`translateX(calc(-50% + ${L.x}vw)) translateY(${L.y-26}px) rotate(${L.r*.3}deg) scale(1.06)`;};
+  b.onmouseleave=()=>{if(innerWidth>760)b.style.transform=b.dataset.t;};
+  b.onclick=()=>{if(c.go)document.getElementById(c.go).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});else openLB(c.img);};
+  fan.append(b);
+});
+function deal(){[...fan.children].forEach((b,i)=>setTimeout(()=>{b.style.opacity=1;b.style.transform=b.dataset.t;},reduce?0:150+i*70));}
+if(reduce)deal();else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){deal();o.disconnect();}},{threshold:.15}).observe(fan);
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb');
+function openLB(src,isVid){lb.replaceChildren();const m=document.createElement(isVid?'video':'img');m.src=src;if(isVid){m.muted=true;m.loop=true;m.autoplay=true;m.controls=true;m.playsInline=true;}else m.alt='';lb.append(m);lb.classList.add('on');}
+lb.onclick=()=>{lb.classList.remove('on');lb.replaceChildren();};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.onclick();});
+document.querySelectorAll('.zoom').forEach(m=>m.addEventListener('click',()=>openLB(m.currentSrc||m.src,m.tagName==='VIDEO')));
+
+/* ---------- chat ---------- */
+const log=document.getElementById('log');
+function say(text,me){const m=document.createElement('div');m.className='msg'+(me?' me':'');if(!me){const a=document.createElement('img');a.src='img/avatar.webp';a.alt='';m.append(a);}const p=document.createElement('p');p.textContent=text;m.append(p);log.append(m);log.scrollTop=log.scrollHeight;}
+const opener=["hi! what's up?","ask me about AI products, game balance, or why a card shop needs seven shopkeepers."];
+let opened=false;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!opened){opened=true;o.disconnect();opener.forEach((t,i)=>setTimeout(()=>say(t),reduce?0:300+i*900));}},{threshold:.3}).observe(log);
+document.getElementById('chat').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('say'),t=inp.value.trim();if(!t)return;inp.value='';say(t,true);
+  setTimeout(()=>{say("thanks! opening your email so this actually reaches me ✉︎");location.href='mailto:qiankuanggg@gmail.com?subject='+encodeURIComponent('hi kuan!')+'&body='+encodeURIComponent(t);},reduce?0:700);});
+
+/* ---------- work filter ---------- */
+document.querySelectorAll('#tags button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tags button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+  document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',f!=='all'&&!p.dataset.k.split(' ').includes(f)));
+  document.querySelectorAll('.mini').forEach(m=>m.style.display=(f==='all'||m.dataset.k===f)?'':'none');
+});
+
+/* ---------- visit counter (this browser only) ---------- */
+try{const k='kuan-visits',v=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,v);const s=v%10===1&&v%100!==11?'st':v%10===2&&v%100!==12?'nd':v%10===3&&v%100!==13?'rd':'th';document.getElementById('visits').textContent=`your ${v}${s} visit :)`;}catch(e){}
+
+/* ---------- click to listen: a tiny music box made in the browser ---------- */
+const btn=document.getElementById('music');let ctx=null,timer=null,step=0;
+const NOTES=[72,76,79,84,79,76,74,77,81,77,74,71,72,76,79,76];
+function blip(m,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+1.1);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2);}
+btn.onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;btn.classList.remove('on');btn.setAttribute('aria-pressed','false');return;}
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  btn.classList.add('on');btn.setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{const t=ctx.currentTime+.02;blip(NOTES[step%NOTES.length],t);if(step%4===0)blip(NOTES[step%NOTES.length]-24,t);step++;},300);
+};
+</script>
+</body>
+</html>
