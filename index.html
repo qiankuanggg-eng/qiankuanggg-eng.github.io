@@ -80,12 +80,13 @@ header>*{pointer-events:auto}
 .ph-d{font-size:17px;line-height:1.55;max-width:900px;margin-bottom:26px}
 .ph-d a{text-decoration:underline;text-underline-offset:3px}
 .links{display:flex;gap:18px;margin:-12px 0 24px;font-size:13px}.links a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}.links a:hover{color:var(--ink)}
-.panels{display:grid;gap:12px}
+.panels{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.panels>*,.stack>*{min-width:0}
 .panel{position:relative;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:clamp(18px,3vw,48px)}
 .panel img,.panel video{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(47,53,87,.14)}
 .panel .lab{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--soft)}
-.g-curio{grid-template-columns:1.9fr 1fr}.g-curio .stack{display:grid;gap:12px}
-.g-gds{grid-template-columns:1fr 1fr}.g-gds .panel:first-child{grid-column:1/-1}
+.g-curio{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.g-curio .stack{display:grid;gap:12px}
+.g-gds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g-gds .panel:first-child{grid-column:1/-1}
 .soon{min-height:280px;flex-direction:column;gap:6px;color:var(--soft);font-size:14px}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .mini{background:var(--panel);border-radius:10px;padding:22px 22px 26px}
@@ -113,7 +114,7 @@ footer{padding:140px clamp(20px,5vw,72px) 26px;max-width:1360px;margin:0 auto}
   .pol{position:relative;left:auto;flex:none;width:62vw;max-width:260px;scroll-snap-align:center;transform:rotate(calc(var(--r)*.35))!important}
   .panel{padding:14px 14px 34px}
   .dusk{margin-top:0}
-  .g-curio,.g-gds{grid-template-columns:1fr}
+  .g-curio,.g-gds{grid-template-columns:minmax(0,1fr)}
   .sigrow{flex-direction:column;align-items:flex-start}.flinks{align-items:flex-start}
   .fbot{grid-template-columns:1fr;gap:6px}.fbot span{text-align:left!important}
 }
@@ -176,7 +177,7 @@ footer{padding:140px clamp(20px,5vw,72px) 26px;max-width:1360px;margin:0 auto}
       <div class="panel"><a href="pebbo.html" aria-label="Open the Pebbo page"><img src="img/pebbo-hero.webp" alt="Pebbo concept render: cream robot with a mint screen face" loading="lazy"></a><span class="lab">concept render (ai-generated)</span></div>
       <div class="stack">
         <div class="panel"><video class="zoom" src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pebbo browser prototype following a face"></video><span class="lab">browser prototype</span></div>
-        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo/face.webp" alt="Pebbo's face" loading="lazy" style="max-width:62%;margin:auto;box-shadow:none"></a><span class="lab">teardown →</span></div>
+        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo-exploded.webp" alt="Exploded view of Pebbo's parts" loading="lazy" style="max-height:340px;width:auto;margin:auto"></a><span class="lab">teardown →</span></div>
       </div>
     </div>
   </article>
