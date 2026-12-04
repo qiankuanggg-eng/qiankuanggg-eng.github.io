@@ -90,6 +90,7 @@ footer .big{font-size:clamp(80px,12vw,180px);line-height:.9;color:#8E93AE}
 footer .r{font-size:13px;letter-spacing:.08em;color:var(--soft);text-align:right;line-height:2}
 footer .r a:hover{color:var(--ink)}
 
+body.zh .lead,body.zh .card p,body.zh .priv,body.zh .copy p{line-height:1.8}
 @media (max-width:860px){
   .pill{height:34px;padding:0 12px;font-size:12px}.logo{font-size:36px}
   .intro{grid-template-columns:1fr}
@@ -109,23 +110,23 @@ footer .r a:hover{color:var(--ink)}
 </head>
 <body>
 <header>
-  <a class="pill" href="index.html#work">← all work</a>
+  <a class="pill" href="index.html#work" data-zh="← 全部作品">← all work</a>
   <a class="logo script" href="index.html" aria-label="kuan, home">kuan</a>
-  <a class="pill" href="index.html#talk">contact</a>
+  <span style="display:flex;gap:8px"><button class="pill" id="lang" type="button" aria-label="切换到中文">中文</button><a class="pill" href="index.html#talk" data-zh="联系我">contact</a></span>
 </header>
 
 <main>
 <div class="wrap">
   <section class="intro">
     <div>
-      <div class="kick">ai product · ui/ux · hardware prototype · 2026</div>
-      <h1>Pebbo<small>an AI companion for the whole family</small></h1>
-      <p class="lead">A little desk robot whose face is a screen. It looks at you, nods, tilts its head and chats in natural Chinese. Young people keep it on the desk; parents living alone talk to it, get gentle reminders and stay close to children who live far away.</p>
-      <div class="chips"><span>Concept & product design</span><span>Face & interaction design</span><span>Browser prototype</span><span>Hardware plan</span></div>
+      <div class="kick" data-zh="AI 产品 · UI/UX · 硬件原型 · 2026">ai product · ui/ux · hardware prototype · 2026</div>
+      <h1 data-zh="Pebbo&lt;small&gt;给全家人的 AI 小伙伴&lt;/small&gt;">Pebbo<small>an AI companion for the whole family</small></h1>
+      <p class="lead" data-zh="一个脸是屏幕的桌面小机器人。它会看着你、点头、歪头，用自然的中文和你聊天。年轻人把它放在书桌上陪自己；独居的父母和它说话、收到温柔的提醒，也和远方的孩子保持亲近。">A little desk robot whose face is a screen. It looks at you, nods, tilts its head and chats in natural Chinese. Young people keep it on the desk; parents living alone talk to it, get gentle reminders and stay close to children who live far away.</p>
+      <div class="chips" data-zh="&lt;span&gt;概念与产品设计&lt;/span&gt;&lt;span&gt;表情与交互设计&lt;/span&gt;&lt;span&gt;浏览器原型&lt;/span&gt;&lt;span&gt;硬件方案&lt;/span&gt;"><span>Concept & product design</span><span>Face & interaction design</span><span>Browser prototype</span><span>Hardware plan</span></div>
     </div>
     <figure>
       <div class="hero"><img src="img/pebbo-hero.webp" alt="Pebbo: a cream robot with a big mint-green screen face and a small round body with a sage light ring, on a wooden side table" width="1500" height="1000"></div>
-      <figcaption class="cap">Concept render (AI-generated, used to lock the look) · physical prototype in progress</figcaption>
+      <figcaption class="cap" data-zh="概念渲染图（AI 生成，用来定下外观）· 实体原型制作中">Concept render (AI-generated, used to lock the look) · physical prototype in progress</figcaption>
     </figure>
   </section>
 </div>
@@ -133,15 +134,15 @@ footer .r a:hover{color:var(--ink)}
 <section class="tear" id="tear" aria-label="Pebbo teardown: scroll to take it apart">
   <div class="stick" id="stick">
     <div class="copy" aria-live="polite">
-      <div class="step on"><b>This is Pebbo.</b><p>Big head, small body, one USB-C cable. Keep scrolling and it comes apart, part by part.</p></div>
-      <div class="step"><b>A tablet for a face and a brain.</b><p>A second-hand 8″ Android tablet shows the expressions, sees you through its front camera and runs the conversation. Two bus servos give the body its nod and turn.</p></div>
-      <div class="step"><b>Every part, in build order.</b><p>Twelve layers from head to base, about ¥860 in parts. Scroll back up and it puts itself together again.</p></div>
+      <div class="step on" data-zh="&lt;b&gt;这就是 Pebbo。&lt;/b&gt;&lt;p&gt;大头、小身子、一根 USB-C 线。继续往下滑，它会一块一块拆开。&lt;/p&gt;"><b>This is Pebbo.</b><p>Big head, small body, one USB-C cable. Keep scrolling and it comes apart, part by part.</p></div>
+      <div class="step" data-zh="&lt;b&gt;一块平板，既是脸也是大脑。&lt;/b&gt;&lt;p&gt;一台二手 8 英寸安卓平板负责显示表情，用前置摄像头看见你，并运行对话。两个总线舵机让身体能点头和转动。&lt;/p&gt;"><b>A tablet for a face and a brain.</b><p>A second-hand 8″ Android tablet shows the expressions, sees you through its front camera and runs the conversation. Two bus servos give the body its nod and turn.</p></div>
+      <div class="step" data-zh="&lt;b&gt;按组装顺序，每一个零件。&lt;/b&gt;&lt;p&gt;从头到底座共 12 层，零件大约 ¥860。往回滑，它会自己装回去。&lt;/p&gt;"><b>Every part, in build order.</b><p>Twelve layers from head to base, about ¥860 in parts. Scroll back up and it puts itself together again.</p></div>
     </div>
     <div class="stage" id="stage">
       <svg class="leads" id="leads" viewBox="0 0 1240 1344" aria-hidden="true"></svg>
     </div>
     <div class="bar" aria-hidden="true"><i id="barI"></i></div>
-    <div class="hint mono" id="hint">scroll to take it apart ↓</div>
+    <div class="hint mono" id="hint" data-zh="往下滑，把它拆开 ↓">scroll to take it apart ↓</div>
   </div>
 </section>
 
@@ -151,33 +152,33 @@ footer .r a:hover{color:var(--ink)}
   </section>
 
   <section class="blk">
-    <h2>The spec</h2>
-    <p class="sub">Small enough for a bedside table, sturdy enough not to tip.</p>
+    <h2 data-zh="规格">The spec</h2>
+    <p class="sub" data-zh="小到能放在床头柜上，稳到不会被碰倒。">Small enough for a bedside table, sturdy enough not to tip.</p>
     <div class="specs">
-      <div class="spec"><b>220 × 340</b><span>mm, width × height · 150 mm deep</span></div>
-      <div class="spec"><b>±120°</b><span>head turn, plus ±30° nod · two STS3215 servos</span></div>
-      <div class="spec"><b>8″</b><span>Android tablet as the face, eyes and brain</span></div>
-      <div class="spec"><b>1 cable</b><span>a single USB-C, 65 W PD at 12 V</span></div>
-      <div class="spec"><b>≈ ¥860</b><span>prototype parts, bought in three batches</span></div>
-      <div class="spec"><b>Local</b><span>face tracking runs on the tablet; video never leaves it</span></div>
+      <div class="spec"><b>220 × 340</b><span data-zh="毫米，宽 × 高 · 深 150 毫米">mm, width × height · 150 mm deep</span></div>
+      <div class="spec"><b>±120°</b><span data-zh="左右转头，外加 ±30° 点头 · 两个 STS3215 舵机">head turn, plus ±30° nod · two STS3215 servos</span></div>
+      <div class="spec"><b>8″</b><span data-zh="安卓平板，同时是脸、眼睛和大脑">Android tablet as the face, eyes and brain</span></div>
+      <div class="spec"><b data-zh="1 根线">1 cable</b><span data-zh="只用一根 USB-C，65 W PD 诱骗 12 V">a single USB-C, 65 W PD at 12 V</span></div>
+      <div class="spec"><b>≈ ¥860</b><span data-zh="原型零件，分三批采购">prototype parts, bought in three batches</span></div>
+      <div class="spec"><b data-zh="本地运行">Local</b><span data-zh="人脸追踪在平板上本地运行，画面从不离开设备">face tracking runs on the tablet; video never leaves it</span></div>
     </div>
   </section>
 
   <section class="blk">
-    <h2>Two kinds of people</h2>
-    <p class="sub">Most robots feel like machines or toys. Pebbo tries to feel like someone who lives with you.</p>
+    <h2 data-zh="两类用户">Two kinds of people</h2>
+    <p class="sub" data-zh="大多数机器人要么像机器，要么像玩具。Pebbo 想让人觉得像一个和你住在一起的“家人”。">Most robots feel like machines or toys. Pebbo tries to feel like someone who lives with you.</p>
     <div class="two">
-      <div class="card"><h3>Young people, for themselves</h3><p>A companion on the desk. It looks up when you come home, sulks a little if you ignore it for too long, and cheers you up when you're down.</p></div>
-      <div class="card"><h3>Parents and children far away</h3><p>Parents chat with it and get reminders for medicine and water. Their children see "how Mum is today" on their phone, get a note when something changes, and can start a video call with one tap.</p></div>
+      <div class="card" data-zh="&lt;h3&gt;年轻人，给自己&lt;/h3&gt;&lt;p&gt;书桌上的一个小伙伴。你回家时它会抬头看你，太久不理它会有点小情绪，你低落时它会逗你开心。&lt;/p&gt;"><h3>Young people, for themselves</h3><p>A companion on the desk. It looks up when you come home, sulks a little if you ignore it for too long, and cheers you up when you're down.</p></div>
+      <div class="card" data-zh="&lt;h3&gt;父母，和远方的孩子&lt;/h3&gt;&lt;p&gt;父母和它聊天，收到吃药、喝水的提醒。孩子在手机上能看到“妈妈今天怎么样”，有变化时会收到提醒，一键就能发起视频通话。&lt;/p&gt;"><h3>Parents and children far away</h3><p>Parents chat with it and get reminders for medicine and water. Their children see "how Mum is today" on their phone, get a note when something changes, and can start a video call with one tap.</p></div>
     </div>
   </section>
 
   <section class="blk">
-    <h2>Prototyped in the browser first</h2>
-    <p class="sub">The face and brain are a web page that will move onto the tablet as-is, so every expression and reaction gets tuned before any hardware exists.</p>
+    <h2 data-zh="先在浏览器里做原型">Prototyped in the browser first</h2>
+    <p class="sub" data-zh="脸和“大脑”是一个网页，之后会原样搬到平板上，所以在有任何硬件之前，每一个表情和反应都能先调好。">The face and brain are a web page that will move onto the tablet as-is, so every expression and reaction gets tuned before any hardware exists.</p>
     <div class="proto">
       <div class="vid"><video src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" controls aria-label="Pebbo browser prototype reacting to the camera"></video></div>
-      <ul class="checks">
+      <ul class="checks" data-zh="&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;眼睛会跟着你在房间里移动（MediaPipe，本地运行）&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;你靠近时醒来，你离开后睡着&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;会找你、想你、闹小脾气，再和好&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;摸摸它的头，连戳三下它的脸&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;用真实的人声说自然的中文，还记得你说过的话（DeepSeek）&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;t&quot;&gt;下一步&lt;/i&gt;通过蓝牙驱动真实的头部转动和点头&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;t&quot;&gt;下一步&lt;/i&gt;隐私滑盖、长按呼叫家人、各种提醒&lt;/li&gt;">
         <li><i class="d">done</i>Eyes follow you around the room (MediaPipe, on-device)</li>
         <li><i class="d">done</i>Wakes when you come close, falls asleep when you leave</li>
         <li><i class="d">done</i>Looks for you, misses you, sulks and makes up</li>
@@ -190,20 +191,20 @@ footer .r a:hover{color:var(--ink)}
   </section>
 
   <section class="blk">
-    <h2>How the look was found</h2>
-    <p class="sub">I learned from the references that the charm is in the expression, not the shell: white eyes with pupils, a tiny mouth, a whole screen as the face.</p>
+    <h2 data-zh="外观是怎么找到的">How the look was found</h2>
+    <p class="sub" data-zh="我从参考案例里学到：可爱来自表情，而不是外壳——带瞳孔的白眼睛、小小的嘴巴，整块屏幕就是一张脸。">I learned from the references that the charm is in the expression, not the shell: white eyes with pupils, a tiny mouth, a whole screen as the face.</p>
     <div class="evo">
-      <figure><img src="img/pebbo-evo1.webp" alt="Lamp-shaped robot with glowing dot eyes" loading="lazy"><figcaption><b>1 · Lamp.</b> The shade read as a helmet, and glowing dots can only ever make one face. Dropped.</figcaption></figure>
-      <figure><img src="img/pebbo-evo2.webp" alt="Lamp robot with a cartoon screen face" loading="lazy"><figcaption><b>2 · Lamp + face.</b> The cartoon face gave it a personality, but the hat was big and stiff.</figcaption></figure>
-      <figure><img src="img/pebbo-evo3.webp" alt="Final Pebbo with a clean big head and small body" loading="lazy"><figcaption><b>3 · Final.</b> No hat — just a clean big head on a small body. Matte cream, sage ring, mint face, pink cheeks.</figcaption></figure>
+      <figure><img src="img/pebbo-evo1.webp" alt="Lamp-shaped robot with glowing dot eyes" loading="lazy"><figcaption data-zh="&lt;b&gt;1 · 台灯。&lt;/b&gt;灯罩看起来像头盔，发光圆点也只能做出一种表情。放弃。"><b>1 · Lamp.</b> The shade read as a helmet, and glowing dots can only ever make one face. Dropped.</figcaption></figure>
+      <figure><img src="img/pebbo-evo2.webp" alt="Lamp robot with a cartoon screen face" loading="lazy"><figcaption data-zh="&lt;b&gt;2 · 台灯 + 脸。&lt;/b&gt;卡通脸让它有了性格，但“帽子”又大又僵硬。"><b>2 · Lamp + face.</b> The cartoon face gave it a personality, but the hat was big and stiff.</figcaption></figure>
+      <figure><img src="img/pebbo-evo3.webp" alt="Final Pebbo with a clean big head and small body" loading="lazy"><figcaption data-zh="&lt;b&gt;3 · 定稿。&lt;/b&gt;不要帽子——干净的大头配小身子。哑光奶白、鼠尾草绿灯环、薄荷绿脸、粉色腮红。"><b>3 · Final.</b> No hat — just a clean big head on a small body. Matte cream, sage ring, mint face, pink cheeks.</figcaption></figure>
     </div>
-    <p class="cap">Concept images generated with AI to explore the form. An even earlier version was a black stone with two round eye screens: beautiful, but not friendly enough for older parents.</p>
+    <p class="cap" data-zh="概念图由 AI 生成，用来探索造型。更早的一版是一块黑色石头，配两块圆形眼睛屏：很好看，但对年长的父母来说不够亲切。">Concept images generated with AI to explore the form. An even earlier version was a black stone with two round eye screens: beautiful, but not friendly enough for older parents.</p>
   </section>
 
   <section class="blk">
-    <h2>Privacy, built in</h2>
-    <p class="sub">A camera in someone's home has to earn trust.</p>
-    <div class="priv">
+    <h2 data-zh="隐私，从设计开始">Privacy, built in</h2>
+    <p class="sub" data-zh="放在别人家里的摄像头，必须先赢得信任。">A camera in someone's home has to earn trust.</p>
+    <div class="priv" data-zh="&lt;p&gt;摄像头画面只在平板上分析——从不上传，也从不保存。&lt;/p&gt;&lt;p&gt;隐私滑盖会物理遮住摄像头，软件也知道它什么时候被关上：Pebbo 会闭上眼睛，告诉你它看不见了。&lt;/p&gt;&lt;p&gt;家人看到的是“今天状态不错”这样的总结，而不是监控画面。&lt;/p&gt;&lt;p&gt;父母随时可以说：“这件事别告诉孩子。”&lt;/p&gt;">
       <p>Camera frames are analysed on the tablet only — never uploaded, never saved.</p>
       <p>A privacy slider physically covers the camera, and the software knows when it's closed: Pebbo shuts its eyes and says it can't see you.</p>
       <p>Family get a summary like "a good day today", not a video feed.</p>
@@ -215,25 +216,25 @@ footer .r a:hover{color:var(--ink)}
 
 <footer>
   <div class="big script" aria-hidden="true">Pebbo</div>
-  <div class="r mono"><a href="index.html#work">← BACK TO ALL WORK</a><br><a href="index.html#talk">TALK 2 ME</a></div>
+  <div class="r mono" data-zh="&lt;a href=&quot;index.html#work&quot;&gt;← 返回全部作品&lt;/a&gt;&lt;br&gt;&lt;a href=&quot;index.html#talk&quot;&gt;TALK 2 ME · 聊聊&lt;/a&gt;"><a href="index.html#work">← BACK TO ALL WORK</a><br><a href="index.html#talk">TALK 2 ME</a></div>
 </footer>
 
 <script>
 /* Layers sliced from the exploded-view render. x,y,w,h = position in the exploded view.
    a = [dx,dy] offset that moves the part into the assembled robot; hide = inside the shell. */
 const PARTS=[
- {k:'shell',x:122,y:17,w:349,h:384,a:[125,608],hide:1,n:'Head back shell',d:'3D printed, matte cream · touch pad inside'},
- {k:'tablet',x:257,y:116,w:312,h:266,a:[8,560],hide:1,n:'8″ Android tablet',d:'face, camera, mic and the AI brain'},
- {k:'bracket',x:346,y:471,w:163,h:110,a:[0,352],hide:1,n:'Nod servo + U bracket',d:'Feetech STS3215, 12 V'},
- {k:'bearing',x:365,y:669,w:128,h:44,a:[0,200],hide:1,n:'100 mm turntable bearing',d:'carries the whole head'},
- {k:'panservo',x:367,y:711,w:118,h:90,a:[0,210],hide:1,n:'Turn servo',d:'STS3215 · looks around ±120°'},
- {k:'plate',x:275,y:949,w:297,h:63,a:[0,170],hide:1,n:'Inner cover plate',d:'keeps the inside tidy'},
- {k:'pcb',x:285,y:1010,w:280,h:54,a:[0,150],hide:1,n:'Electronics',d:'ESP32-S3, servo driver, 12→5 V, PD trigger'},
- {k:'base',x:257,y:1206,w:336,h:103,a:[0,0],n:'Base',d:'300 g steel weight · one USB-C'},
- {k:'ring',x:267,y:1062,w:318,h:146,a:[0,10],n:'Speakers + light ring',d:'two 40 mm 3 W · WS2812B night light'},
- {k:'sleeve',x:365,y:579,w:129,h:92,a:[0,356],n:'Neck sleeve',d:'hollow, cables run through it'},
- {k:'body',x:256,y:777,w:334,h:174,a:[0,222],n:'Body shell',d:'speaker grille with acoustic cloth'},
- {k:'face',x:341,y:176,w:375,h:321,a:[-106,470],n:'Front bezel + privacy slider',d:'magnet + hall sensor know when it’s shut'}
+ {k:'shell',x:122,y:17,w:349,h:384,a:[125,608],hide:1,zn:'头壳后盖',zd:'3D 打印，哑光奶白 · 内藏触摸板',n:'Head back shell',d:'3D printed, matte cream · touch pad inside'},
+ {k:'tablet',x:257,y:116,w:312,h:266,a:[8,560],hide:1,zn:'8 英寸安卓平板',zd:'脸、摄像头、麦克风和 AI 大脑',n:'8″ Android tablet',d:'face, camera, mic and the AI brain'},
+ {k:'bracket',x:346,y:471,w:163,h:110,a:[0,352],hide:1,zn:'点头舵机 + U 型支架',zd:'飞特 STS3215，12 V',n:'Nod servo + U bracket',d:'Feetech STS3215, 12 V'},
+ {k:'bearing',x:365,y:669,w:128,h:44,a:[0,200],hide:1,zn:'100 毫米转盘轴承',zd:'承载整个头部',n:'100 mm turntable bearing',d:'carries the whole head'},
+ {k:'panservo',x:367,y:711,w:118,h:90,a:[0,210],hide:1,zn:'转头舵机',zd:'STS3215 · 左右环顾 ±120°',n:'Turn servo',d:'STS3215 · looks around ±120°'},
+ {k:'plate',x:275,y:949,w:297,h:63,a:[0,170],hide:1,zn:'内部挡板',zd:'让内部保持整洁',n:'Inner cover plate',d:'keeps the inside tidy'},
+ {k:'pcb',x:285,y:1010,w:280,h:54,a:[0,150],hide:1,zn:'电路',zd:'ESP32-S3、舵机驱动、12→5 V 降压、PD 诱骗',n:'Electronics',d:'ESP32-S3, servo driver, 12→5 V, PD trigger'},
+ {k:'base',x:257,y:1206,w:336,h:103,a:[0,0],zn:'底座',zd:'300 克钢配重 · 一个 USB-C',n:'Base',d:'300 g steel weight · one USB-C'},
+ {k:'ring',x:267,y:1062,w:318,h:146,a:[0,10],zn:'喇叭 + 灯环',zd:'两个 40 毫米 3 W 喇叭 · WS2812B 小夜灯',n:'Speakers + light ring',d:'two 40 mm 3 W · WS2812B night light'},
+ {k:'sleeve',x:365,y:579,w:129,h:92,a:[0,356],zn:'脖子套筒',zd:'中空，线缆从中间穿过',n:'Neck sleeve',d:'hollow, cables run through it'},
+ {k:'body',x:256,y:777,w:334,h:174,a:[0,222],zn:'身体外壳',zd:'喇叭网罩，覆声学布',n:'Body shell',d:'speaker grille with acoustic cloth'},
+ {k:'face',x:341,y:176,w:375,h:321,a:[-106,470],zn:'前面框 + 隐私滑盖',zd:'磁铁 + 霍尔传感器，知道何时被关上',n:'Front bezel + privacy slider',d:'magnet + hall sensor know when it’s shut'}
 ];
 const LABEL_ORDER=['shell','tablet','face','bracket','sleeve','bearing','panservo','body','plate','pcb','ring','base'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -252,8 +253,8 @@ LABEL_ORDER.forEach((k,i)=>{
   const g=document.createElementNS(NS,'g'),path=document.createElementNS(NS,'path'),c=document.createElementNS(NS,'circle');
   path.setAttribute('d',`M${ex} ${ey} C ${ex+60} ${ey}, 700 ${ly}, 776 ${ly}`);path.setAttribute('pathLength','1');
   c.setAttribute('cx',ex);c.setAttribute('cy',ey);c.setAttribute('r','4.5');g.append(path,c);leads.append(g);
-  labs.push({L,g});
-  const li=document.createElement('li');li.innerHTML='<b></b> <span></span>';li.querySelector('b').textContent=p.n;li.querySelector('span').textContent='— '+p.d;document.getElementById('legend').append(li);
+  labs.push({L,g,p});
+  const li=document.createElement('li');li.innerHTML='<b></b> <span></span>';li.querySelector('b').textContent=p.n;li.querySelector('span').textContent='— '+p.d;li.dataset.k=p.k;document.getElementById('legend').append(li);
 });
 
 const sec=document.getElementById('tear'),steps=[...document.querySelectorAll('.copy .step')],hint=document.getElementById('hint'),barI=document.getElementById('barI');
@@ -281,6 +282,20 @@ function frame(){
 }
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame();});},{passive:true});
 addEventListener('resize',frame);frame();
+
+/* ---------- language: English / 中文 (shared choice with the home page) ---------- */
+let LANG=(()=>{try{const s=localStorage.getItem('kuan-lang');if(s)return s;}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+function applyLang(){
+  const zh=LANG==='zh';document.documentElement.lang=zh?'zh-CN':'en';document.title=zh?'Pebbo — 乾宽的网站':"Pebbo — kuan's website.";
+  document.querySelectorAll('[data-zh]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=zh?e.dataset.zh:e.dataset.en;});
+  labs.forEach(({L,p})=>{L.querySelector('b').textContent=zh?p.zn:p.n;L.querySelector('span span').textContent=zh?p.zd:p.d;});
+  document.querySelectorAll('#legend li').forEach(li=>{const p=byK[li.dataset.k];li.querySelector('b').textContent=zh?p.zn:p.n;li.querySelector('span').textContent='— '+(zh?p.zd:p.d);});
+  const b=document.getElementById('lang');b.textContent=zh?'EN':'中文';b.setAttribute('aria-label',zh?'Switch to English':'切换到中文');
+  document.body.classList.toggle('zh',zh);
+  steps.forEach((e,i)=>e.classList.toggle('on',i===lastStep));
+}
+document.getElementById('lang').onclick=()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('kuan-lang',LANG);}catch(e){}applyLang();};
+applyLang();
 </script>
 </body>
 </html>

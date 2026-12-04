@@ -107,6 +107,9 @@ footer{padding:140px clamp(20px,5vw,72px) 26px;max-width:1360px;margin:0 auto}
 .lb.on{display:flex}.lb img,.lb video{max-width:100%;max-height:90vh;border-radius:12px;box-shadow:0 30px 80px rgba(47,53,87,.25)}
 .zoom{cursor:zoom-in}
 
+body.zh .intro{font-size:16px;line-height:1.8}
+body.zh .ph-d{line-height:1.75}
+body.zh .tick{letter-spacing:.02em}
 @media (max-width:760px){
   header{padding:12px}.pill{height:34px;padding:0 12px;font-size:12px}.hide-s{display:none}.logo{font-size:36px}
   .music{width:44px;padding:0 4px}.music .tick{display:none}
@@ -124,84 +127,85 @@ footer{padding:140px clamp(20px,5vw,72px) 26px;max-width:1360px;margin:0 auto}
 <body>
 <header>
   <div class="grp">
-    <a class="pill" href="#talk">contact</a>
-    <a class="pill hide-s" href="#work"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 14 6c0 4.4-6 8-6 8z"/></svg>working &amp; playing</a>
+    <a class="pill" href="#talk" data-zh="联系我">contact</a>
+    <a class="pill hide-s" href="#work"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 14 6c0 4.4-6 8-6 8z"/></svg><span data-zh="在做的 &amp;amp; 在玩的">working &amp; playing</span></a>
   </div>
   <a class="logo script" href="#" aria-label="kuan, back to top">kuan</a>
   <div class="grp">
-    <span class="pill hide-s">kuala lumpur</span>
-    <button class="pill music" id="music" type="button" aria-pressed="false" aria-label="Play a little tune"><span class="disc"></span><span class="tick" aria-hidden="true"><span>click to listen ♪ ♫ ♪ click to listen ♪ ♫</span></span></button>
+    <button class="pill" id="lang" type="button" aria-label="切换到中文">中文</button>
+    <span class="pill hide-s" data-zh="吉隆坡">kuala lumpur</span>
+    <button class="pill music" id="music" type="button" aria-pressed="false" aria-label="Play a little tune"><span class="disc"></span><span class="tick" aria-hidden="true"><span data-zh="点我听首小曲 ♪ ♫ ♪ 点我听首小曲 ♪ ♫">click to listen ♪ ♫ ♪ click to listen ♪ ♫</span></span></button>
   </div>
 </header>
 
 <main>
 <section class="intro">
-  <p>hello there! I'm kuan.</p>
-  <p>I'm a UI/UX and AI product designer finishing at Taylor's University. I like turning messy AI settings and scattered feedback into interfaces people actually enjoy — and I make games on the side, because play is how I think.</p>
+  <p data-zh="你好！我是乾宽。">hello there! I'm kuan.</p>
+  <p data-zh="我是一名 UI/UX 与 AI 产品设计师，即将从泰莱大学（Taylor&#x27;s University）毕业。我喜欢把杂乱的 AI 设置和零散的用户反馈，变成大家真正用得开心的界面——业余时间也做游戏，因为“玩”就是我思考的方式。">I'm a UI/UX and AI product designer finishing at Taylor's University. I like turning messy AI settings and scattered feedback into interfaces people actually enjoy — and I make games on the side, because play is how I think.</p>
 </section>
 
 <section class="make" aria-label="What I make">
-  <span class="lbl">what i • make</span>
+  <span class="lbl" data-zh="我 • 做的东西">what i • make</span>
   <div class="fan" id="fan"></div>
 </section>
 
 <section class="dusk" id="talk">
   <div class="talk">
-    <h2 class="mono">TALK 2 ME</h2>
+    <h2 class="mono" data-zh="TALK 2 ME · 聊聊">TALK 2 ME</h2>
     <div class="log" id="log" aria-live="polite"></div>
     <div class="bar">
       <a class="ic" href="https://github.com/qiankuanggg-eng" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.7.5 1.4v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg></a>
       <a class="ic" href="mailto:qiankuanggg@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 3h14v10H1zM2 4v.3l6 4 6-4V4z"/></svg></a>
-      <form id="chat"><label class="sr" for="say" style="position:absolute;left:-9999px">Message</label><input id="say" autocomplete="off" placeholder="chat with me!" maxlength="1000"><input type="checkbox" id="hp" tabindex="-1" aria-hidden="true" style="display:none"></form>
+      <form id="chat"><label class="sr" for="say" style="position:absolute;left:-9999px">Message</label><input id="say" autocomplete="off" placeholder="chat with me!" data-zh-ph="和我聊聊吧！" maxlength="1000"><input type="checkbox" id="hp" tabindex="-1" aria-hidden="true" style="display:none"></form>
     </div>
-    <div class="note">messages go straight to my inbox</div>
+    <div class="note" data-zh="消息会直接发到我的邮箱">messages go straight to my inbox</div>
   </div>
 </section>
 
 <section class="work" id="work" aria-label="My work">
   <div class="tags" id="tags">
-    <button type="button" class="on" data-f="all">my work</button><i>•</i><button type="button" data-f="ai">ai product</button><i>•</i><button type="button" data-f="games">games</button><i>•</i><button type="button" data-f="tools">tools</button>
+    <button type="button" class="on" data-f="all" data-zh="全部作品">my work</button><i>•</i><button type="button" data-f="ai" data-zh="AI 产品">ai product</button><i>•</i><button type="button" data-f="games" data-zh="游戏">games</button><i>•</i><button type="button" data-f="tools" data-zh="工具">tools</button>
   </div>
 
   <article class="proj" data-k="ai hardware" id="p-pebbo">
-    <div class="ph-t">Pebbo ✦ ai companion robot</div>
-    <p class="ph-d">A desk robot for the whole family: its face is a screen, it looks at you, nods, and chats in natural Chinese. Parents living alone get reminders and an easy line to their children. The face and brain are already a working browser prototype — camera tracking on-device, moods, pats and pokes, DeepSeek chat with memory — and the hardware is next. <a href="pebbo.html">Take it apart, part by part →</a></p>
+    <div class="ph-t" data-zh="Pebbo ✦ AI 陪伴机器人">Pebbo ✦ ai companion robot</div>
+    <p class="ph-d" data-zh="一个给全家人的桌面机器人：脸是一块屏幕，会看着你、点头，用自然的中文聊天。独居的父母能收到提醒，也能一键联系远方的孩子。脸和“大脑”已经是能跑的浏览器原型——本地摄像头追踪、情绪变化、摸头戳脸、带记忆的 DeepSeek 对话——下一步是硬件。&lt;a href=&quot;pebbo.html&quot;&gt;把它一块块拆开看 →&lt;/a&gt;">A desk robot for the whole family: its face is a screen, it looks at you, nods, and chats in natural Chinese. Parents living alone get reminders and an easy line to their children. The face and brain are already a working browser prototype — camera tracking on-device, moods, pats and pokes, DeepSeek chat with memory — and the hardware is next. <a href="pebbo.html">Take it apart, part by part →</a></p>
     <div class="panels g-curio">
-      <div class="panel"><a href="pebbo.html" aria-label="Open the Pebbo page"><img src="img/pebbo-hero.webp" alt="Pebbo concept render: cream robot with a mint screen face" loading="lazy"></a><span class="lab">concept render (ai-generated)</span></div>
+      <div class="panel"><a href="pebbo.html" aria-label="Open the Pebbo page"><img src="img/pebbo-hero.webp" alt="Pebbo concept render: cream robot with a mint screen face" loading="lazy"></a><span class="lab" data-zh="概念渲染图（AI 生成）">concept render (ai-generated)</span></div>
       <div class="stack">
-        <div class="panel"><video class="zoom" src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pebbo browser prototype following a face"></video><span class="lab">browser prototype</span></div>
-        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo-exploded.webp" alt="Exploded view of Pebbo's parts" loading="lazy" style="max-height:340px;width:auto;margin:auto"></a><span class="lab">teardown →</span></div>
+        <div class="panel"><video class="zoom" src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pebbo browser prototype following a face"></video><span class="lab" data-zh="浏览器原型">browser prototype</span></div>
+        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo-exploded.webp" alt="Exploded view of Pebbo's parts" loading="lazy" style="max-height:340px;width:auto;margin:auto"></a><span class="lab" data-zh="拆解图 →">teardown →</span></div>
       </div>
     </div>
   </article>
 
   <article class="proj" data-k="games" id="p-curio">
-    <div class="ph-t">Weird Curio Shop 怪奇小店 ✦ game design &amp; ui</div>
-    <p class="ph-d">A hand-drawn deckbuilder about running a very strange shop at night. Seven shopkeepers, five factions of odd customers and a joke on every card; in simulation every keeper's average placement lands between 4.2 and 4.7, so none clearly dominates. The ink-and-paper UI kit was generated with GPT in one consistent style, then sliced for the web and Cocos versions.</p>
+    <div class="ph-t" data-zh="怪奇小店 Weird Curio Shop ✦ 游戏设计与 UI">Weird Curio Shop 怪奇小店 ✦ game design &amp; ui</div>
+    <p class="ph-d" data-zh="一款手绘风格的卡牌构筑游戏，讲的是在夜里经营一家非常奇怪的小店。七位掌柜、五个派系的怪客人，每张卡上都藏着一个梗；模拟测试中，每位掌柜的平均名次都落在 4.2 到 4.7 之间，没有谁明显更强。墨水纸张风的 UI 组件用 GPT 按统一画风生成，再切成可拉伸的图片，用于网页版和 Cocos 版。">A hand-drawn deckbuilder about running a very strange shop at night. Seven shopkeepers, five factions of odd customers and a joke on every card; in simulation every keeper's average placement lands between 4.2 and 4.7, so none clearly dominates. The ink-and-paper UI kit was generated with GPT in one consistent style, then sliced for the web and Cocos versions.</p>
     <div class="panels g-curio">
-      <div class="panel"><video class="zoom" src="img/curio-play.mp4" poster="img/curio-play-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Weird Curio Shop gameplay"></video><span class="lab">gameplay</span></div>
+      <div class="panel"><video class="zoom" src="img/curio-play.mp4" poster="img/curio-play-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Weird Curio Shop gameplay"></video><span class="lab" data-zh="游玩实录">gameplay</span></div>
       <div class="stack">
-        <div class="panel"><img class="zoom" src="img/curio-keepers.webp" alt="Seven shopkeepers slide" loading="lazy"><span class="lab">keepers</span></div>
-        <div class="panel"><img class="zoom" src="img/curio-uikit.webp" alt="Hand-drawn UI kit slide" loading="lazy"><span class="lab">ui kit</span></div>
+        <div class="panel"><img class="zoom" src="img/curio-keepers.webp" alt="Seven shopkeepers slide" loading="lazy"><span class="lab" data-zh="七位掌柜">keepers</span></div>
+        <div class="panel"><img class="zoom" src="img/curio-uikit.webp" alt="Hand-drawn UI kit slide" loading="lazy"><span class="lab" data-zh="UI 组件">ui kit</span></div>
       </div>
     </div>
   </article>
 
   <article class="proj" data-k="games" id="p-magic">
-    <div class="ph-t">Small Magic ✦ webcam spell game</div>
-    <p class="ph-d">Cast spells with your real hands: the webcam reads hand signs in the browser and a low-poly world answers with fire, ice spikes, wind, lightning and a manga-style blast. A remake of a hand-gesture magic demo I loved, rebuilt for the web and tuned to recognise gestures faster — it runs on an iPad too.</p>
-    <div class="links"><a href="https://qiankuanggg-eng.github.io/small-magic/" target="_blank" rel="noopener">play it ↗</a></div>
-    <div class="panels"><div class="panel"><video class="zoom" src="img/magic-play.mp4" poster="img/magic-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Small Magic gameplay recorded on an iPad"></video><span class="lab">recorded on ipad</span></div></div>
+    <div class="ph-t" data-zh="Small Magic ✦ 摄像头手势施法游戏">Small Magic ✦ webcam spell game</div>
+    <p class="ph-d" data-zh="用你真实的双手来施法：浏览器通过摄像头识别手势，低多边形的世界会用火焰、冰刺、风、闪电和漫画风爆炸来回应你。这是我对一个很喜欢的手势魔法 demo 的复刻，在网页上重做，并把手势识别调得更快——iPad 上也能玩。">Cast spells with your real hands: the webcam reads hand signs in the browser and a low-poly world answers with fire, ice spikes, wind, lightning and a manga-style blast. A remake of a hand-gesture magic demo I loved, rebuilt for the web and tuned to recognise gestures faster — it runs on an iPad too.</p>
+    <div class="links"><a href="https://qiankuanggg-eng.github.io/small-magic/" target="_blank" rel="noopener" data-zh="去玩一下 ↗">play it ↗</a></div>
+    <div class="panels"><div class="panel"><video class="zoom" src="img/magic-play.mp4" poster="img/magic-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Small Magic gameplay recorded on an iPad"></video><span class="lab" data-zh="iPad 实录">recorded on ipad</span></div></div>
   </article>
 
   <article class="proj" data-k="tools games" id="p-gds">
-    <div class="ph-t">Game Designer Studio ✦ open-source tool, 200+ stars</div>
-    <p class="ph-d">A local-first balancing workbench: seeded batch fights with 95% confidence intervals, so you know whether a number change actually worked. Guardian vs Assassin sat at a 100% win rate; one true-damage mechanic brought it to 68.6% without touching any other matchup.</p>
-    <div class="links"><a href="https://qiankuanggg-eng.github.io/game-designer-studio/" target="_blank" rel="noopener">live demo ↗</a><a href="https://github.com/qiankuanggg-eng/game-designer-studio" target="_blank" rel="noopener">github ↗</a></div>
+    <div class="ph-t" data-zh="Game Designer Studio ✦ 开源工具，GitHub 200+ 星">Game Designer Studio ✦ open-source tool, 200+ stars</div>
+    <p class="ph-d" data-zh="一个本地优先的游戏数值平衡工作台：用固定随机种子批量模拟战斗，并给出 95% 置信区间，让你知道改一个数值到底有没有用。“守护者 vs 刺客”原本胜率 100%；加入一个真实伤害机制后降到 68.6%，其他对局完全不受影响。">A local-first balancing workbench: seeded batch fights with 95% confidence intervals, so you know whether a number change actually worked. Guardian vs Assassin sat at a 100% win rate; one true-damage mechanic brought it to 68.6% without touching any other matchup.</p>
+    <div class="links"><a href="https://qiankuanggg-eng.github.io/game-designer-studio/" target="_blank" rel="noopener" data-zh="在线试用 ↗">live demo ↗</a><a href="https://github.com/qiankuanggg-eng/game-designer-studio" target="_blank" rel="noopener">github ↗</a></div>
     <div class="panels g-gds">
-      <div class="panel"><img class="zoom" src="img/gds-analytics.webp" alt="Analytics with win rates and confidence intervals" loading="lazy"><span class="lab">analytics</span></div>
-      <div class="panel"><img class="zoom" src="img/gds-combat.webp" alt="1,000-battle combat results" loading="lazy"><span class="lab">combat lab</span></div>
-      <div class="panel"><img class="zoom" src="img/gds-dashboard.webp" alt="Dashboard" loading="lazy"><span class="lab">dashboard</span></div>
+      <div class="panel"><img class="zoom" src="img/gds-analytics.webp" alt="Analytics with win rates and confidence intervals" loading="lazy"><span class="lab" data-zh="数据分析">analytics</span></div>
+      <div class="panel"><img class="zoom" src="img/gds-combat.webp" alt="1,000-battle combat results" loading="lazy"><span class="lab" data-zh="战斗实验室">combat lab</span></div>
+      <div class="panel"><img class="zoom" src="img/gds-dashboard.webp" alt="Dashboard" loading="lazy"><span class="lab" data-zh="总览">dashboard</span></div>
     </div>
   </article>
 
@@ -211,25 +215,44 @@ footer{padding:140px clamp(20px,5vw,72px) 26px;max-width:1360px;margin:0 auto}
 <footer>
   <div class="sigrow">
     <div class="big script" aria-hidden="true">Qiankuan Gu</div>
-    <div class="flinks mono"><a href="https://github.com/qiankuanggg-eng" target="_blank" rel="noopener">GITHUB [1]</a><a href="mailto:qiankuanggg@gmail.com">EMAIL [2]</a><a href="#talk">CHAT [3]</a></div>
+    <div class="flinks mono"><a href="https://github.com/qiankuanggg-eng" target="_blank" rel="noopener">GITHUB [1]</a><a href="mailto:qiankuanggg@gmail.com" data-zh="邮箱 [2]">EMAIL [2]</a><a href="#talk" data-zh="聊天 [3]">CHAT [3]</a></div>
   </div>
-  <div class="fbot mono"><span><b>Thanks</b> for visiting!</span><span id="visits">your 1st visit :)</span><span>coded by me &amp; claude</span></div>
+  <div class="fbot mono"><span data-zh="&lt;b&gt;感谢&lt;/b&gt;来访！"><b>Thanks</b> for visiting!</span><span id="visits">your 1st visit :)</span><span data-zh="由我和 Claude 一起写成">coded by me &amp; claude</span></div>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"></div>
 
 <script>
+/* ---------- language: English / 中文 ---------- */
+let LANG=(()=>{try{const s=localStorage.getItem('kuan-lang');if(s)return s;}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en';})();
+const T={
+  en:{hi:"hi! what's up?",ask:"ask me about AI products, game balance, or why a card shop needs seven shopkeepers.",gotEmail:em=>"got it — I'll write back to "+em+" soon :)",first:"sent straight to my inbox ✉︎ want a reply? leave your email here.",more:"got that too, thanks!",fail:"hmm, that didn't go through. you can email me at qiankuanggg@gmail.com instead",open:' — open project',enlarge:' — enlarge photo',visit:v=>{const s=v%10===1&&v%100!==11?'st':v%10===2&&v%100!==12?'nd':v%10===3&&v%100!==13?'rd':'th';return `your ${v}${s} visit :)`},toggle:'中文',toggleLabel:'切换到中文',title:"kuan's website."},
+  zh:{hi:'嗨！最近怎么样？',ask:'可以问我 AI 产品、游戏数值平衡，或者为什么一家卡牌小店需要七位掌柜。',gotEmail:em=>'收到啦——我会尽快回复到 '+em+' :)',first:'已经直接发到我的邮箱 ✉︎ 想要回复的话，在这里留下你的邮箱吧。',more:'这条也收到了，谢谢！',fail:'嗯……没发出去。你可以直接发邮件到 qiankuanggg@gmail.com',open:' — 打开项目',enlarge:' — 放大照片',visit:v=>`这是你第 ${v} 次来访 :)`,toggle:'EN',toggleLabel:'Switch to English',title:'乾宽的网站'}
+};
+const t=k=>T[LANG][k];
+let visits=1;
+function applyLang(){
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';document.title=t('title');
+  document.querySelectorAll('[data-zh]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=LANG==='zh'?e.dataset.zh:e.dataset.en;});
+  document.querySelectorAll('[data-zh-ph]').forEach(e=>{if(e.dataset.enPh===undefined)e.dataset.enPh=e.placeholder;e.placeholder=LANG==='zh'?e.dataset.zhPh:e.dataset.enPh;});
+  const lb=document.getElementById('lang');lb.textContent=t('toggle');lb.setAttribute('aria-label',t('toggleLabel'));
+  document.querySelectorAll('.pol').forEach((b,i)=>{const c=CARDS[i],cap=LANG==='zh'?c.zh:c.cap;b.querySelector('.cap').textContent=cap;b.setAttribute('aria-label',cap+(c.go?t('open'):t('enlarge')));});
+  document.getElementById('visits').textContent=t('visit')(visits);
+  document.body.classList.toggle('zh',LANG==='zh');
+}
+document.getElementById('lang').onclick=()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('kuan-lang',LANG);}catch(e){}applyLang();};
+
 /* ---------- polaroids: swap freely ---------- */
 const CARDS=[
-  {img:'img/gds-combat.webp',cap:'1,000 fights, one click',go:'p-gds',wide:1},
-  {img:'img/curio-keepers.webp',cap:'seven shopkeepers',go:'p-curio',wide:1},
-  {vid:'img/magic-play.mp4',poster:'img/magic-poster.webp',cap:'spells with my hands',go:'p-magic'},
-  {img:'img/me-cliff.webp',cap:'views i chase'},
-  {vid:'img/curio-play.mp4',poster:'img/curio-play-poster.webp',cap:'a shop open only at night',go:'p-curio'},
-  {img:'img/pebbo-hero.webp',cap:'pebbo, my robot',go:'p-pebbo',wide:1},
-  {img:'img/curio-uikit.webp',cap:'a hand-drawn ui kit',go:'p-curio',wide:1},
-  {img:'img/gds-analytics.webp',cap:'balance, measured',go:'p-gds',wide:1},
-  {img:'img/curio-raven.webp',cap:'the night shop',go:'p-curio',wide:1}
+  {img:'img/gds-combat.webp',cap:'1,000 fights, one click',zh:'一键模拟 1000 场战斗',go:'p-gds',wide:1},
+  {img:'img/curio-keepers.webp',cap:'seven shopkeepers',zh:'七位掌柜',go:'p-curio',wide:1},
+  {vid:'img/magic-play.mp4',poster:'img/magic-poster.webp',cap:'spells with my hands',zh:'用双手施法',go:'p-magic'},
+  {img:'img/me-cliff.webp',cap:'views i chase',zh:'我追逐的风景'},
+  {vid:'img/curio-play.mp4',poster:'img/curio-play-poster.webp',cap:'a shop open only at night',zh:'只在夜里营业的小店',go:'p-curio'},
+  {img:'img/pebbo-hero.webp',cap:'pebbo, my robot',zh:'Pebbo，我的机器人',go:'p-pebbo',wide:1},
+  {img:'img/curio-uikit.webp',cap:'a hand-drawn ui kit',zh:'手绘 UI 组件',go:'p-curio',wide:1},
+  {img:'img/gds-analytics.webp',cap:'balance, measured',zh:'用数据衡量平衡',go:'p-gds',wide:1},
+  {img:'img/curio-raven.webp',cap:'the night shop',zh:'夜里的小店',go:'p-curio',wide:1}
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fan=document.getElementById('fan');
@@ -263,9 +286,9 @@ document.querySelectorAll('.zoom').forEach(m=>m.addEventListener('click',()=>ope
 /* ---------- chat ---------- */
 const log=document.getElementById('log');
 function say(text,me){const m=document.createElement('div');m.className='msg'+(me?' me':'');if(!me){const a=document.createElement('img');a.src='img/avatar.webp';a.alt='';m.append(a);}const p=document.createElement('p');p.textContent=text;m.append(p);log.append(m);log.scrollTop=log.scrollHeight;}
-const opener=["hi! what's up?","ask me about AI products, game balance, or why a card shop needs seven shopkeepers."];
+const opener=["hi","ask"];
 let opened=false;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!opened){opened=true;o.disconnect();opener.forEach((t,i)=>setTimeout(()=>say(t),reduce?0:300+i*900));}},{threshold:.3}).observe(log);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!opened){opened=true;o.disconnect();opener.forEach((k,i)=>setTimeout(()=>say(t(k)),reduce?0:300+i*900));}},{threshold:.3}).observe(log);
 const W3F_KEY='6423773d-aa7f-4410-84c1-6aad67a4c8fe';
 const EMAIL_RE=/[^\s@]+@[^\s@]+\.[^\s@]+/;
 let sentCount=0,lastMsg='';
@@ -278,11 +301,11 @@ async function deliver(text){
   return email;
 }
 const chatForm=document.getElementById('chat');
-chatForm.addEventListener('submit',async e=>{e.preventDefault();const inp=document.getElementById('say'),t=inp.value.trim();if(!t||inp.disabled)return;inp.value='';say(t,true);inp.disabled=true;
-  try{const em=await deliver(t);sentCount++;
-    if(em)say("got it — I'll write back to "+em+" soon :)");
-    else{lastMsg=t;say(sentCount===1?"sent straight to my inbox ✉︎ want a reply? leave your email here.":"got that too, thanks!");}
-  }catch(err){say("hmm, that didn't go through. you can email me at qiankuanggg@gmail.com instead");}
+chatForm.addEventListener('submit',async e=>{e.preventDefault();const inp=document.getElementById('say'),msg=inp.value.trim();if(!msg||inp.disabled)return;inp.value='';say(msg,true);inp.disabled=true;
+  try{const em=await deliver(msg);sentCount++;
+    if(em)say(t('gotEmail')(em));
+    else{lastMsg=msg;say(sentCount===1?t('first'):t('more'));}
+  }catch(err){say(t('fail'));}
   finally{inp.disabled=false;inp.focus();}
 });
 
@@ -294,7 +317,8 @@ document.querySelectorAll('#tags button').forEach(b=>b.onclick=()=>{
 });
 
 /* ---------- visit counter (this browser only) ---------- */
-try{const k='kuan-visits',v=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,v);const s=v%10===1&&v%100!==11?'st':v%10===2&&v%100!==12?'nd':v%10===3&&v%100!==13?'rd':'th';document.getElementById('visits').textContent=`your ${v}${s} visit :)`;}catch(e){}
+try{const k='kuan-visits';visits=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,visits);}catch(e){}
+applyLang();
 
 /* ---------- click to listen: a tiny music box made in the browser ---------- */
 const btn=document.getElementById('music');let ctx=null,timer=null,step=0;
