@@ -118,6 +118,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <div class="sec"><h2>对话</h2>
 <div class="row"><button id="talkBtn" aria-pressed="false">按一下说话</button><span class="status" id="talkStat">先在下面的 AI 设置里填好 key。</span></div>
 <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;margin-top:6px"><input type="checkbox" id="autoListen" checked>一直在听（不用按键，直接说话）</label>
+<label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="iceOn" checked>你不说话时，它会主动找你聊天</label>
 <form id="chatForm"><input id="chatIn" type="text" placeholder="或者打字跟它说……" autocomplete="off"><button type="submit">发送</button></form>
 <ul class="chat" id="chat"></ul>
 <details id="aiDetails" style="margin-top:10px"><summary>AI 设置</summary>
@@ -129,6 +130,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <label class="field">联网搜索<select id="tSearch"><option value="off">不开（只能查天气）</option><option value="bocha">博查（国内可用）</option><option value="tavily">Tavily（国外服务，每月免费 1000 次）</option></select></label>
 <label class="field">搜索的 key（只存在这台电脑的浏览器里）<input id="tSearchKey" type="password" autocomplete="off"></label>
 <p class="status" style="margin:6px 0 0">查天气不用 key，直接能用。想让它能搜新闻、查资料：博查在 open.bochaai.com 注册拿 key；Tavily 在 app.tavily.com 注册。</p>
+<label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="smartOn" checked>聪明模式（DeepSeek V4 Pro，更聪明，每句慢 2–3 秒）</label>
 <label class="field">API key（只存在这台电脑的浏览器里）<input id="aiKey" type="password" autocomplete="off"></label>
 <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="aiProxy">通过本地转发（浏览器拦截时才需要）</label>
 <div class="row"><button id="aiSave" type="button">保存</button><button id="aiTest" type="button">测试一下</button><button id="memClear" type="button">清空它的记忆</button></div>
@@ -962,7 +964,7 @@ $('aiTest').addEventListener('click', async ()=>{ $('aiStat').textContent = '正
 $('memClear').addEventListener('click', ()=>{ mem = []; try{ localStorage.setItem(MEM_KEY, '[]'); }catch(e){} showMem(); log('它忘掉了你告诉过它的事。'); });
 
 async function callAI(messages, maxTokens){ const m = await callAIMsg(messages, maxTokens); return (m && m.content) || ''; }
-async function callAIMsg(messages, maxTokens, tools){
+async function callAIMsg(messages, maxTokens, tools, smart){
   if(cfg.key === DEMO_K){
     const day = new Date().toDateString(); let u = {day, n:0}; try{ u = JSON.parse(localStorage.getItem('pebbo-demo-usage')) || u; }catch(e){}
     if(u.day !== day) u = {day, n:0};
@@ -971,7 +973,7 @@ async function callAIMsg(messages, maxTokens, tools){
   }
   if(!cfg.key && cfg.prov !== 'ollama') throw new Error('还没有填 API key。');
   if(!cfg.url || !cfg.model) throw new Error('接口地址或模型没填。');
-  const req = {model:cfg.model, messages, temperature:.8, max_tokens:maxTokens || 400}; if(tools && tools.length) req.tools = tools; const body = JSON.stringify(req);
+  const req = {model:(smart && cfg.prov === 'deepseek' && $('smartOn').checked) ? 'deepseek-v4-pro' : cfg.model, messages, temperature:.8, max_tokens:maxTokens || 400}; if(tools && tools.length) req.tools = tools; const body = JSON.stringify(req);
   const headers = {'Content-Type':'application/json', 'Authorization':'Bearer ' + (cfg.key || 'ollama')};
   let res;
   try{
@@ -1048,7 +1050,7 @@ let busy = false;
 async function converse(text){
   text = text.trim(); if(!text || busy) return;
   busy = true; const now = performance.now();
-  B.chatUntil = now + 90000; B.lastAct = now; B.goneT = 0;
+  B.chatUntil = now + 90000; B.lastAct = now; B.goneT = 0; ICE.last = now; ICE.n = 0;
   addChat('me', text);
   if(/[？?吗呢么]\s*$/.test(text)) PB.tiltOnce(1800);
   B.wokeByTalk = false;
@@ -1076,6 +1078,7 @@ async function converse(text){
 $('chatForm').addEventListener('submit', e=>{ e.preventDefault(); const t = $('chatIn').value; $('chatIn').value = ''; converse(t); });
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
+const ICE = {last:performance.now(), n:0};
 function engage(){ $('talkBtn').setAttribute('aria-pressed','true'); $('talkBtn').textContent = '在听……再按结束'; B.talk = 'listen'; B.chatUntil = performance.now() + 90000;
   if(B.st === 'sleep'){ B.st = 'awake'; B.wokeByTalk = true; } PB.setTo('在听'); PB.listening = true; PB.label('在听'); PB.hint('它在认真听。'); }
 function startListening(auto){
@@ -1116,6 +1119,8 @@ $('famName').addEventListener('change', ()=>{ fam.name = $('famName').value.trim
 
 function wakeUp(){ if(B.st !== 'awake' && B.st !== 'sulk') B.st = 'awake'; const now = performance.now(); B.chatUntil = now + 60000; B.lastAct = now; B.evEnd = 0; }
 function say(text, face, after){
+  if(rec){ try{ rec.abort(); }catch(e){} }
+  ICE.last = performance.now();
   busy = true; B.talk = 'speak'; if(face) PB.setTo(face); PB.hint(text); addChat('pb', text);
   speak(text, ()=>{ B.talk = ''; busy = false; if(after) after(); else setTimeout(()=>{ if(!B.talk && B.st === 'awake') idle(); }, 1200); });
 }
@@ -1244,7 +1249,7 @@ async function askWithTools(messages){
   if(cfg.prov === 'ollama'){ msgs[0] = {role:'system', content:TRAIN_SYS + teachBlock()}; const m0 = await callAIMsg(msgs, 300); return m0.content || ''; }
   if(TOOLS.search === 'off' || !TOOLS.searchKey) msgs[0] = {role:'system', content:msgs[0].content + '\n\n（你现在只能查天气，不能上网搜索。需要最新信息的问题，就老实说你查不到。）'};
   for(let round = 0; round < 3; round++){
-    const m = await callAIMsg(msgs, 450, toolDefs());
+    const m = await callAIMsg(msgs, 450, toolDefs(), true);
     if(!m.tool_calls || !m.tool_calls.length) return m.content || '';
     msgs.push({role:'assistant', content:m.content || '', tool_calls:m.tool_calls});
     PB.setTo('思考'); PB.label('在查'); PB.hint('它在帮你查……');
@@ -1257,7 +1262,7 @@ async function askWithTools(messages){
       msgs.push({role:'tool', tool_call_id:tc.id, content:JSON.stringify(out).slice(0, 3000)});
     }
   }
-  const last = await callAIMsg(msgs, 450); return last.content || '';
+  const last = await callAIMsg(msgs, 450, null, true); return last.content || '';
 }
 
 
@@ -1415,6 +1420,47 @@ async function mmSpeak(text){
 }
 $('mmTest').addEventListener('click', async ()=>{ mmRead(); if(!MM.key){ $('mmStat').textContent = '先填 MiniMax API key。'; return; } $('mmStat').textContent = '生成中……';
   window.PB_face = '开心'; const au = await mmSpeak('你好呀，我是 Pebbo，今天过得怎么样？'); if(au){ PB.speaking = true; au.onended = ()=>{ PB.speaking = false; }; } });
+
+
+// ================= 不用按键 + 主动破冰 =================
+try{ const s = JSON.parse(localStorage.getItem('pebbo-talk-v1')) || {}; if(s.ice === false) $('iceOn').checked = false; if(s.smart === false) $('smartOn').checked = false; }catch(e){}
+const saveTalk = () => { try{ localStorage.setItem('pebbo-talk-v1', JSON.stringify({ice:$('iceOn').checked, smart:$('smartOn').checked})); }catch(e){} };
+$('iceOn').addEventListener('change', saveTalk); $('smartOn').addEventListener('change', saveTalk);
+function syncTalkBtn(){ $('talkBtn').hidden = $('autoListen').checked; if($('autoListen').checked && !rec) $('talkStat').textContent = '一直在听：直接对它说话就行。'; }
+$('autoListen').addEventListener('change', syncTalkBtn); syncTalkBtn();
+setInterval(syncTalkBtn, 3000);
+const ICE_WAIT = [30000, 60000, 120000, 300000];
+async function icebreak(){
+  const quietMin = Math.max(1, Math.round((performance.now() - ICE.last)/60000));
+  const h = new Date().getHours();
+  const ideas = ['问问他今天过得怎么样','提起你记得的、他之前说过的事','提醒他喝口水或者起来活动一下','聊聊现在这个时间点适合做的事','分享一个你突然想到的小念头','如果很久没提到家人，建议他给' + fam.name + '打个电话','问他现在在忙什么'];
+  const idea = ideas[Math.floor(Math.random()*ideas.length)];
+  const msgs = [{role:'system', content:persona() + teachBlock()}, ...history.slice(-10),
+    {role:'user', content:`【这不是对方说的话，是给你的提示】对方就在你面前，已经安静了大约 ${quietMin} 分钟。请你主动开口破冰，这次可以：${idea}。要自然、简短，一两句，不要说“你在吗”，不要和之前说过的开场重复。按同样的 JSON 格式输出。`}];
+  busy = true; B.talk = 'think';
+  try{
+    const raw = await askWithTools(msgs);
+    const m = raw.match(/\{[\s\S]*\}/); let out = {say:'', face:'好奇'};
+    if(m){ try{ Object.assign(out, JSON.parse(m[0])); }catch(e){} }
+    if(!out.say){ B.talk = ''; busy = false; return; }
+    history.push({role:'assistant', content:JSON.stringify(out)}); while(history.length > 24) history.shift();
+    log('它主动找你聊天。');
+    B.talk = ''; busy = false;
+    say(String(out.say), out.face || '好奇');
+  }catch(e){ B.talk = ''; busy = false; }
+}
+setInterval(()=>{
+  if(!$('iceOn').checked || busy || B.talk || PB.privacy || PB.calling || PB.speaking) return;
+  if(B.st === 'sleep' || B.st === 'waking' || B.st === 'sulk') return;
+  if(document.getElementById('wakeBtn')) return;
+  const h = new Date().getHours(); if(h >= 23 || h < 7) return;
+  const now = performance.now();
+  if(!(F.present || now < B.chatUntil)) return;
+  if(now - ICE.last < ICE_WAIT[Math.min(ICE.n, ICE_WAIT.length-1)]) return;
+  if(rec){ try{ rec.abort(); }catch(e){} }
+  ICE.n++; ICE.last = now;
+  icebreak();
+}, 4000);
 
 window.PBdebug.F = F; window.PBdebug.B = B; window.PBdebug.M = () => M; window.PBdebug.setM = o => Object.assign(M, o); window.PBdebug.start = ()=>{};
 function loop(now){
