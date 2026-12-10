@@ -29,6 +29,10 @@ header>*{pointer-events:auto}
 h1{font-weight:500;font-size:clamp(44px,6.4vw,84px);letter-spacing:-.03em;line-height:.95}
 h1 small{display:block;font-size:.42em;font-weight:400;letter-spacing:-.01em;color:var(--soft);margin-top:14px;line-height:1.2}
 .lead{font-size:17px;line-height:1.6;margin-top:22px;max-width:44ch}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:26px}
+.tbtn{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:40px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;transition:transform .3s var(--ease),box-shadow .3s}
+.tbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(47,53,87,.22)}
+.tnote{font-size:13px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips span{font-size:12.5px;padding:6px 12px;border-radius:20px;background:var(--panel)}
 .hero{border-radius:22px;overflow:hidden;background:var(--cream);box-shadow:0 30px 60px rgba(47,53,87,.12)}
@@ -122,6 +126,7 @@ body.zh .lead,body.zh .card p,body.zh .priv,body.zh .copy p{line-height:1.8}
       <div class="kick" data-zh="AI 产品 · UI/UX · 硬件原型 · 2026">ai product · ui/ux · hardware prototype · 2026</div>
       <h1 data-zh="Pebbo&lt;small&gt;给全家人的 AI 小伙伴&lt;/small&gt;">Pebbo<small>an AI companion for the whole family</small></h1>
       <p class="lead" data-zh="一个脸是屏幕的桌面小机器人。它会看着你、点头、歪头，用自然的中文和你聊天。年轻人把它放在书桌上陪自己；独居的父母和它说话、收到温柔的提醒，也和远方的孩子保持亲近。">A little desk robot whose face is a screen. It looks at you, nods, tilts its head and chats in natural Chinese. Young people keep it on the desk; parents living alone talk to it, get gentle reminders and stay close to children who live far away.</p>
+      <div class="try"><a class="tbtn" href="pebbo-app/" target="_blank" rel="noopener" data-zh="在线体验 Pebbo ↗">Try Pebbo live ↗</a><span class="tnote" data-zh="打开摄像头和麦克风，就能和它面对面聊天">turn on your camera and mic to chat with it · interface in Chinese</span></div>
       <div class="chips" data-zh="&lt;span&gt;概念与产品设计&lt;/span&gt;&lt;span&gt;表情与交互设计&lt;/span&gt;&lt;span&gt;浏览器原型&lt;/span&gt;&lt;span&gt;硬件方案&lt;/span&gt;"><span>Concept & product design</span><span>Face & interaction design</span><span>Browser prototype</span><span>Hardware plan</span></div>
     </div>
     <figure>
@@ -176,6 +181,7 @@ body.zh .lead,body.zh .card p,body.zh .priv,body.zh .copy p{line-height:1.8}
   <section class="blk">
     <h2 data-zh="先在浏览器里做原型">Prototyped in the browser first</h2>
     <p class="sub" data-zh="脸和“大脑”是一个网页，之后会原样搬到平板上，所以在有任何硬件之前，每一个表情和反应都能先调好。">The face and brain are a web page that will move onto the tablet as-is, so every expression and reaction gets tuned before any hardware exists.</p>
+    <p style="margin:-18px 0 30px"><a class="tbtn" href="pebbo-app/" target="_blank" rel="noopener" data-zh="自己试试这个原型 ↗">Try the prototype yourself ↗</a></p>
     <div class="proto">
       <div class="vid"><video src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" controls aria-label="Pebbo browser prototype reacting to the camera"></video></div>
       <ul class="checks" data-zh="&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;眼睛会跟着你在房间里移动（MediaPipe，本地运行）&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;你靠近时醒来，你离开后睡着&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;会找你、想你、闹小脾气，再和好&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;摸摸它的头，连戳三下它的脸&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;d&quot;&gt;完成&lt;/i&gt;用真实的人声说自然的中文，还记得你说过的话（DeepSeek）&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;t&quot;&gt;下一步&lt;/i&gt;通过蓝牙驱动真实的头部转动和点头&lt;/li&gt;&lt;li&gt;&lt;i class=&quot;t&quot;&gt;下一步&lt;/i&gt;隐私滑盖、长按呼叫家人、各种提醒&lt;/li&gt;">
