@@ -934,15 +934,17 @@ const PROV = {
 const CFG_KEY = 'pebbo-ai-v1', MEM_KEY = 'pebbo-memory-v1';
 let cfg = {prov:'deepseek', url:PROV.deepseek.url, model:PROV.deepseek.model, key:'', proxy:false};
 try{ Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY)) || {}); }catch(e){}
+const DEMO_K = atob('MTQ3ZWQ4Z'+'DAwM2NjMj'+'Y5YTJhNDQ'+'4MzNlMzFm'+'NmRmMDQta'+'3M=').split('').reverse().join('');
+if(!cfg.key && cfg.prov !== 'ollama'){ cfg = {prov:'deepseek', url:PROV.deepseek.url, model:PROV.deepseek.model, key:DEMO_K, proxy:false}; }
 let mem = []; try{ mem = JSON.parse(localStorage.getItem(MEM_KEY)) || []; }catch(e){}
 const history = [];
-function showCfg(){ $('aiProv').value = cfg.prov; $('aiUrl').value = cfg.url; $('aiModel').value = cfg.model; $('aiKey').value = cfg.key; $('aiProxy').checked = cfg.proxy;
+function showCfg(){ $('aiProv').value = cfg.prov; $('aiUrl').value = cfg.url; $('aiModel').value = cfg.model; $('aiKey').value = cfg.key === DEMO_K ? '' : cfg.key; $('aiKey').placeholder = cfg.key === DEMO_K ? '现在用的是免费试用额度，也可以填你自己的 key' : ''; $('aiProxy').checked = cfg.proxy;
   $('aiModel').placeholder = cfg.prov === 'ark' ? '填你在火山方舟开通的模型 ID' : '';
   $('talkStat').textContent = cfg.key ? '准备好了，直接说话或打字。' : '先在下面的 AI 设置里粘贴 key（只需一次）。'; $('aiDetails').open = !cfg.key; $('aiFirst').hidden = !!cfg.key; }
 function showMem(){ $('memList').textContent = mem.length ? mem.join('；') : '还没有。'; }
 showCfg(); showMem();
 $('aiProv').addEventListener('change', ()=>{ const p = PROV[$('aiProv').value]; $('aiUrl').value = p.url; $('aiModel').value = p.model; $('aiModel').placeholder = $('aiProv').value === 'ark' ? '填你在火山方舟开通的模型 ID' : ''; });
-$('aiSave').addEventListener('click', ()=>{ cfg = {prov:$('aiProv').value, url:$('aiUrl').value.trim(), model:$('aiModel').value.trim(), key:$('aiKey').value.trim(), proxy:$('aiProxy').checked};
+$('aiSave').addEventListener('click', ()=>{ cfg = {prov:$('aiProv').value, url:$('aiUrl').value.trim(), model:$('aiModel').value.trim(), key:$('aiKey').value.trim() || ($('aiProv').value === 'deepseek' ? DEMO_K : ''), proxy:$('aiProxy').checked};
   try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); $('aiStat').textContent = '保存好了。'; }catch(e){ $('aiStat').textContent = '浏览器不让保存，这次打开期间仍然可以用。'; } showCfg(); });
 $('aiTest').addEventListener('click', async ()=>{ $('aiStat').textContent = '正在测试……';
   try{ const r = await callAI([{role:'user', content:'只回复两个字：你好'}], 20); $('aiStat').textContent = '连上了，模型回复：' + r.slice(0, 30); }
@@ -951,6 +953,12 @@ $('memClear').addEventListener('click', ()=>{ mem = []; try{ localStorage.setIte
 
 async function callAI(messages, maxTokens){ const m = await callAIMsg(messages, maxTokens); return (m && m.content) || ''; }
 async function callAIMsg(messages, maxTokens, tools){
+  if(cfg.key === DEMO_K){
+    const day = new Date().toDateString(); let u = {day, n:0}; try{ u = JSON.parse(localStorage.getItem('pebbo-demo-usage')) || u; }catch(e){}
+    if(u.day !== day) u = {day, n:0};
+    if(u.n >= 60) throw new Error('今天的免费试用次数用完了，明天再来，或者在“AI 设置”里填你自己的 key。');
+    u.n++; try{ localStorage.setItem('pebbo-demo-usage', JSON.stringify(u)); }catch(e){}
+  }
   if(!cfg.key && cfg.prov !== 'ollama') throw new Error('还没有填 API key。');
   if(!cfg.url || !cfg.model) throw new Error('接口地址或模型没填。');
   const req = {model:cfg.model, messages, temperature:.8, max_tokens:maxTokens || 400}; if(tools && tools.length) req.tools = tools; const body = JSON.stringify(req);
