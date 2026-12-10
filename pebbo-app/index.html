@@ -175,7 +175,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <div class="sec"><h2>声音</h2>
 <div class="row"><span class="status">说话方式</span><button class="chip vmode" data-v="babble" aria-pressed="false">小动物语</button><button class="chip vmode" data-v="human" aria-pressed="true">人话</button><button class="chip vmode" data-v="off" aria-pressed="false">不出声</button></div>
 <label class="field">说人话用的声音<select id="voiceSel"></select></label>
-<label class="sl"><span>语速</span><input type="range" id="vRate" min="0.7" max="1.3" step="0.01" value="1"><output id="oRate">1.00</output></label>
+<label class="sl"><span>语速</span><input type="range" id="vRate" min="0.8" max="1.8" step="0.05" value="1.25"><output id="oRate">1.00</output></label>
 <div class="row" style="margin-top:6px"><button id="voiceTry" type="button">试听这个声音</button></div>
 <p class="status" id="voiceHint" style="margin:8px 0 0"></p>
 <details id="mmBox" style="margin-top:10px"><summary>MiniMax 真人声音（更自然、有情绪）</summary>
@@ -832,6 +832,7 @@ function brain(now, dt){
 const VKEY = 'pebbo-voice-v1';
 const A = {ctx:null, out:null, mode:'human', sfx:true, pitch:1, rate:1, voice:''};
 try{ Object.assign(A, JSON.parse(localStorage.getItem(VKEY)) || {}); }catch(e){}
+if(!A.v3){ A.v3 = 1; if(!A.rate || A.rate <= 1.05) A.rate = 1.25; if(A.mode !== 'human') A.mode = 'human'; try{ localStorage.setItem(VKEY, JSON.stringify(A)); }catch(e){} }
 A.ctx = null; A.out = null;
 const saveV = () => { try{ localStorage.setItem(VKEY, JSON.stringify({mode:A.mode, sfx:A.sfx, pitch:A.pitch, rate:A.rate, voice:A.voice})); }catch(e){} };
 function ac(){
@@ -1433,7 +1434,7 @@ async function mmSpeak(text){
     const bytes = new Uint8Array(hex.length/2);
     for(let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.substr(i*2, 2), 16);
     return URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
-  }catch(e){ $('mmStat').textContent = 'MiniMax 出错了，先换回浏览器的声音：' + e.message; throw e; }
+  }catch(e){ $('mmStat').textContent = 'MiniMax 出错了，先换回浏览器的声音：' + e.message; if(window.PB_sndErr) PB_sndErr('MiniMax：' + e.message); throw e; }
 }
 function splitSay(t){
   const raw = String(t).match(/[^。！？!?；;…\n]+[。！？!?；;…]*/g) || [String(t)];
@@ -1454,11 +1455,12 @@ async function mmSpeakChunks(text, start, done){
     au.onended = async () => { URL.revokeObjectURL(u); i++; if(i >= parts.length) return done(); if(i + 1 < parts.length) get(i + 1).catch(()=>{}); try{ play(await get(i)); }catch(e){ done(); } };
     au.onerror = () => done();
     try{ await au.play(); $('mmStat').textContent = 'MiniMax 声音正常。'; }
-    catch(e){ if(e && e.name === 'NotAllowedError') PB.hint('浏览器不让它出声：点一下页面任意位置就好。'); done(); }
+    catch(e){ if(e && e.name === 'NotAllowedError'){ PB.hint('浏览器不让它出声：点一下页面任意位置就好。'); if(window.PB_sndErr) PB_sndErr('浏览器拦住了声音，点一下页面任意位置'); } done(); }
   };
   play(url);
   return true;
 }
+window.PB_A = A; window.PB_MM = MM; window.PB_mmSpeak = mmSpeak;
 $('mmTest').addEventListener('click', async ()=>{ mmRead(); if(!MM.key){ $('mmStat').textContent = '先填 MiniMax API key。'; return; } $('mmStat').textContent = '生成中……';
   window.PB_face = '开心'; speak('你好呀，我是 Pebbo，今天过得怎么样？', ()=>{}); });
 
@@ -1520,6 +1522,46 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+</script>
+<style>
+#sndBtn{position:fixed;right:14px;bottom:14px;z-index:60;border:0;border-radius:999px;padding:10px 14px;font:600 14px system-ui;background:#2f6f5e;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#sndBox{position:fixed;right:14px;bottom:62px;z-index:60;max-width:300px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;font:14px/1.6 system-ui;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#sndBox b{color:#2f6f5e}
+</style>
+<button id="sndBtn" type="button">🔊 声音测试</button>
+<div id="sndBox" hidden></div>
+<script>
+(function(){
+  const box = document.getElementById('sndBox'), btn = document.getElementById('sndBtn');
+  const line = (t) => { box.hidden = false; box.innerHTML += t + '<br>'; };
+  window.PB_sndErr = (m) => { box.hidden = false; box.innerHTML = '<b>声音出问题了：</b>' + m + '<br>点「🔊 声音测试」查一下。'; };
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  btn.addEventListener('click', async () => {
+    box.innerHTML = '<b>声音自检</b>（每一步听到就算通过）<br>'; box.hidden = false;
+    if(location.protocol === 'file:') line('⚠️ 你是直接从压缩包/文件打开的，建议用网址打开：qiankuanggg-eng.github.io/pebbo-app');
+    try{
+      const C = new (window.AudioContext || window.webkitAudioContext)(); await C.resume();
+      const o = C.createOscillator(), g = C.createGain(); o.frequency.value = 660; g.gain.value = .25; o.connect(g); g.connect(C.destination); o.start(); await wait(500); o.stop();
+      line('1. 「嘀」一声已播放（state: ' + C.state + '）');
+    }catch(e){ line('1. 嘀声失败：' + e.message); }
+    await wait(500);
+    try{
+      if(!window.PB_MM || !PB_MM.key){ line('2. MiniMax 没有 key，跳过'); }
+      else{
+        line('2. 正在生成 MiniMax 声音……');
+        const url = await PB_mmSpeak('你好，我是 Pebbo，你能听到我吗？');
+        if(!url){ line('2. MiniMax 没返回声音（可能今日额度用完或网络问题）'); }
+        else{ const au = new Audio(url); await au.play(); line('2. MiniMax 正在说话'); await new Promise(r => { au.onended = r; setTimeout(r, 6000); }); }
+      }
+    }catch(e){ line('2. MiniMax 失败：' + (e && e.message || e)); }
+    await wait(300);
+    try{
+      const u = new SpeechSynthesisUtterance('这是浏览器自带的声音'); u.lang = 'zh-CN'; u.rate = 1.2; speechSynthesis.cancel(); speechSynthesis.speak(u);
+      line('3. 浏览器自带声音已播放');
+    }catch(e){ line('3. 浏览器声音失败：' + e.message); }
+    line('<br>三个都没听到 → 检查：电脑音量 / 是否连了蓝牙耳机 / 标签页右键是否「静音」。<br>只有 2 没声音 → 截图这个框发给我。');
+  });
+})();
 </script>
 </body>
 </html>
