@@ -1023,7 +1023,7 @@ function speak(text, done0){
   const u = new SpeechSynthesisUtterance(text);
   const v = pickVoice();
   if(v) u.voice = v; u.lang = (v && v.lang) || 'zh-CN';
-  u.pitch = Math.min(2, (v && isNatural(v) ? 1.12 : 1.6)*A.pitch); u.rate = A.rate*(M.energy < 25 ? .82 : 1);
+  u.pitch = Math.min(2, Math.max(.5, A.pitch)); u.rate = A.rate*(M.energy < 25 ? .93 : 1);
   u.onend = () => done(); u.onerror = e => { if(e && e.error === 'not-allowed'){ PB.hint('浏览器不让它出声：先点一下“叫醒 Pebbo”。'); } done(); };
   speechSynthesis.speak(u);
   setTimeout(()=>{ if(B.talk === 'speak' && !speechSynthesis.speaking) done(); }, 400 + text.length*350);
