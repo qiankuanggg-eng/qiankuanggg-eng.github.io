@@ -70,7 +70,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .two{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:8px;margin-top:8px}
 .two input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
-.wake{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:3;background:#2F7A50;color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:500;box-shadow:0 6px 20px rgba(47,122,80,.3);cursor:pointer;text-align:center;line-height:1.4}
+.wake{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:20px!important;padding:16px 34px!important;background:#2F7A50;color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:500;box-shadow:0 6px 20px rgba(47,122,80,.3);cursor:pointer;text-align:center;line-height:1.4}
 .wake small{display:block;font-size:12px;font-weight:400;opacity:.85}
 .wake:hover{background:#286A45;border:none}
 .photo{position:absolute;inset:0;overflow:hidden}
@@ -90,7 +90,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .views button[aria-pressed=true]{background:#2F7A50;color:#fff;border-color:#2F7A50}
 .stage .mood,.stage .hint{background:rgba(255,252,246,.78);backdrop-filter:blur(6px);border-radius:999px;padding:4px 12px;width:max-content;max-width:calc(100% - 36px)}
 .stage .hint{right:auto}
-.wake{left:18px!important;bottom:48px!important;transform:none!important;padding:8px 18px!important;font-size:15px!important}
+
 </style>
 </head>
 <body>
@@ -130,7 +130,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <label class="field">联网搜索<select id="tSearch"><option value="off">不开（只能查天气）</option><option value="bocha">博查（国内可用）</option><option value="tavily">Tavily（国外服务，每月免费 1000 次）</option></select></label>
 <label class="field">搜索的 key（只存在这台电脑的浏览器里）<input id="tSearchKey" type="password" autocomplete="off"></label>
 <p class="status" style="margin:6px 0 0">查天气不用 key，直接能用。想让它能搜新闻、查资料：博查在 open.bochaai.com 注册拿 key；Tavily 在 app.tavily.com 注册。</p>
-<label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="smartOn" checked>聪明模式（DeepSeek V4 Pro，更聪明，每句慢 2–3 秒）</label>
+<label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="smartOn" checked>聪明模式（问知识类问题时自动换更聪明的 DeepSeek V4 Pro，会慢 2–3 秒；日常聊天用快的模型）</label>
 <label class="field">API key（只存在这台电脑的浏览器里）<input id="aiKey" type="password" autocomplete="off"></label>
 <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px"><input type="checkbox" id="aiProxy">通过本地转发（浏览器拦截时才需要）</label>
 <div class="row"><button id="aiSave" type="button">保存</button><button id="aiTest" type="button">测试一下</button><button id="memClear" type="button">清空它的记忆</button></div>
@@ -1249,7 +1249,8 @@ async function askWithTools(messages){
   if(cfg.prov === 'ollama'){ msgs[0] = {role:'system', content:TRAIN_SYS + teachBlock()}; const m0 = await callAIMsg(msgs, 300); return m0.content || ''; }
   if(TOOLS.search === 'off' || !TOOLS.searchKey) msgs[0] = {role:'system', content:msgs[0].content + '\n\n（你现在只能查天气，不能上网搜索。需要最新信息的问题，就老实说你查不到。）'};
   for(let round = 0; round < 3; round++){
-    const m = await callAIMsg(msgs, 450, toolDefs(), true);
+    const lastUser = [...msgs].reverse().find(x=>x.role === 'user'); const hard = isHard(lastUser && lastUser.content);
+    const m = await callAIMsg(msgs, 450, toolDefs(), hard);
     if(!m.tool_calls || !m.tool_calls.length) return m.content || '';
     msgs.push({role:'assistant', content:m.content || '', tool_calls:m.tool_calls});
     PB.setTo('思考'); PB.label('在查'); PB.hint('它在帮你查……');
@@ -1262,7 +1263,7 @@ async function askWithTools(messages){
       msgs.push({role:'tool', tool_call_id:tc.id, content:JSON.stringify(out).slice(0, 3000)});
     }
   }
-  const last = await callAIMsg(msgs, 450, null, true); return last.content || '';
+  const last = await callAIMsg(msgs, 450, null, false); return last.content || '';
 }
 
 
@@ -1419,6 +1420,7 @@ async function mmSpeak(text){
     return mmAudio;
   }catch(e){
     $('mmStat').textContent = 'MiniMax 出错了，先换回浏览器的声音：' + e.message;
+    if(e && e.name === 'NotAllowedError') PB.hint('浏览器不让它出声：点一下页面任意位置就好。');
     return null;
   }
 }
@@ -1465,6 +1467,12 @@ setInterval(()=>{
   ICE.n++; ICE.last = now;
   icebreak();
 }, 4000);
+
+
+// 只有知识类问题才用聪明模式（慢一点），日常聊天用快的模型
+function isHard(t){ t = String(t || ''); return t.length > 18 || /[？?]|为什么|怎么|多少|什么是|是什么|哪|几|如何|介绍|解释|区别|推荐|新闻|历史|计算|翻译|意思/.test(t); }
+// 第一次点页面任意位置，就解锁声音（浏览器规定）
+document.addEventListener('pointerdown', ()=>{ const w = document.getElementById('wakeBtn'); if(w) w.click(); }, {once:true, capture:true});
 
 window.PBdebug.F = F; window.PBdebug.B = B; window.PBdebug.M = () => M; window.PBdebug.setM = o => Object.assign(M, o); window.PBdebug.start = ()=>{};
 function loop(now){
