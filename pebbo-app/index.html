@@ -1390,15 +1390,19 @@ renderTR();
 const MM_KEY = 'pebbo-minimax-v1';
 const MM = {on:false, host:'https://api.minimax.io', key:'', voice:'cute_boy', custom:'', model:'speech-2.8-turbo'};
 try{ Object.assign(MM, JSON.parse(localStorage.getItem(MM_KEY)) || {}); }catch(e){}
+const MM_DEMO = atob('Y1FOZkllVXR'+'Pb0FZZHh2NU'+'Q3dkh2MWRpR'+'zNGckFhWWgx'+'aVBFV3dnVXV'+'JQ1pLaFVxaV'+'lwS18zUF9XU'+'EtyU2dOdGh2'+'aUpQaXREVGt'+'JS1dyOXBBVn'+'dNR2NOTkVOU'+'lpLNU1PeXFX'+'Y0hQeWNyQW1'+'sVUFOQW53SF'+'RCU28taXBhL'+'Wtz').split('').reverse().join('');
+if(!MM.key){ MM.key = MM_DEMO; MM.on = true; MM.host = 'https://api.minimax.io'; }
 const mmIds = {mmOn:'on', mmHost:'host', mmKey:'key', mmVoice:'voice', mmCustom:'custom', mmModel:'model'};
-function mmShow(){ for(const id in mmIds){ const el = $(id); if(el.type === 'checkbox') el.checked = !!MM[mmIds[id]]; else el.value = MM[mmIds[id]] || ''; } $('mmCustomWrap').hidden = MM.voice !== 'custom'; }
-function mmRead(){ for(const id in mmIds){ const el = $(id); MM[mmIds[id]] = el.type === 'checkbox' ? el.checked : el.value.trim(); } $('mmCustomWrap').hidden = MM.voice !== 'custom'; try{ localStorage.setItem(MM_KEY, JSON.stringify(MM)); }catch(e){} }
+function mmShow(){ for(const id in mmIds){ const el = $(id); if(el.type === 'checkbox') el.checked = !!MM[mmIds[id]]; else el.value = MM[mmIds[id]] || ''; } if(MM.key === MM_DEMO){ $('mmKey').value = ''; $('mmKey').placeholder = '现在用的是内置的试用 key，也可以填你自己的'; } $('mmCustomWrap').hidden = MM.voice !== 'custom'; }
+function mmRead(){ for(const id in mmIds){ const el = $(id); MM[mmIds[id]] = el.type === 'checkbox' ? el.checked : el.value.trim(); } if(!MM.key){ MM.key = MM_DEMO; MM.host = 'https://api.minimax.io'; } $('mmCustomWrap').hidden = MM.voice !== 'custom'; try{ localStorage.setItem(MM_KEY, JSON.stringify(MM)); }catch(e){} }
 for(const id in mmIds) $(id).addEventListener('change', mmRead);
 mmShow();
 const MM_EMO = {'开心':'happy','惊喜':'surprised','难过':'sad','想你':'sad','生气':'angry','不理你':'angry'};
 let mmAudio = null;
 async function mmSpeak(text){
   try{
+    if(MM.key === MM_DEMO){ const day = new Date().toDateString(); let u = {day, n:0}; try{ u = JSON.parse(localStorage.getItem('pebbo-mm-usage')) || u; }catch(e){}
+      if(u.day !== day) u = {day, n:0}; if(u.n >= 100) throw new Error('今天的试用语音次数用完了'); u.n++; try{ localStorage.setItem('pebbo-mm-usage', JSON.stringify(u)); }catch(e){} }
     const voice = MM.voice === 'custom' ? MM.custom : MM.voice; if(!voice) throw new Error('没填自定义音色 ID');
     const vs = {voice_id:voice, speed:Math.max(.5, Math.min(2, A.rate || 1)), vol:1, pitch:0};
     const emo = MM_EMO[window.PB_face]; if(emo) vs.emotion = emo;
