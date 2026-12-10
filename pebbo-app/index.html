@@ -1027,20 +1027,24 @@ function showFace(face){
   if(['开心','好奇','害羞','生气','想你','惊喜','不理你','发呆','难过','思考'].includes(face)) PB.setTo(face);
 }
 
-function speak(text, done0){
-  PB.speaking = true; let fin = false; const done = () => { if(fin) return; fin = true; PB.speaking = false; done0(); };
-  if(A.mode === 'babble'){ babble(text, done); return; }
-  if(A.mode === 'off'){ setTimeout(done, 400 + String(text).length*110); return; }
-  if(A.mode === 'human' && MM.on && MM.key){ mmSpeak(text).then(au=>{ if(!au) return browserSpeak(text, done); au.onended = ()=>done(); au.onerror = ()=>done(); }); return; }
-  browserSpeak(text, done);
+function speak(text, done0, onStart){
+  // 字、嘴巴、声音：等声音真正开始播放时才一起出现
+  let started = false; const start = () => { if(started) return; started = true; PB.speaking = true; if(onStart) onStart(); };
+  let fin = false; const done = () => { if(fin) return; fin = true; start(); PB.speaking = false; done0(); };
+  if(A.mode === 'babble'){ start(); babble(text, done); return; }
+  if(A.mode === 'off'){ start(); setTimeout(done, 400 + String(text).length*110); return; }
+  if(A.mode === 'human' && MM.on && MM.key){ mmSpeakChunks(text, start, done).then(ok=>{ if(!ok) browserSpeak(text, done, start); }); return; }
+  browserSpeak(text, done, start);
 }
-function browserSpeak(text, done){
+function browserSpeak(text, done, start){
+  start = start || (()=>{});
   if(!('speechSynthesis' in window)){ setTimeout(done, 1500); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const v = pickVoice();
   if(v) u.voice = v; u.lang = (v && v.lang) || 'zh-CN';
   u.pitch = Math.min(2, Math.max(.5, A.pitch)); u.rate = A.rate*(M.energy < 25 ? .93 : 1);
+  u.onstart = () => start(); setTimeout(start, 1200);
   u.onend = () => done(); u.onerror = e => { if(e && e.error === 'not-allowed'){ PB.hint('浏览器不让它出声：先点一下“叫醒 Pebbo”。'); } done(); };
   speechSynthesis.speak(u);
   setTimeout(()=>{ if(B.talk === 'speak' && !speechSynthesis.speaking) done(); }, 400 + text.length*350);
@@ -1070,9 +1074,10 @@ async function converse(text){
   add('mood', 2); add('aff', .5); add('long', -5);
   if(B.st === 'sulk' && out.forgive){ B.st = 'awake'; B.coax = 0; add('mood', 8); log('你哄好了它。'); }
   showFace(out.face);
-  B.talk = 'speak'; PB.hint(out.say); addChat('pb', out.say, {user:text, say:String(out.say), face:out.face || '发呆'});
-  speak(String(out.say), ()=>{ if(B.talk !== 'speak') return; B.talk = ''; busy = false; B.chatUntil = performance.now() + 60000; if(B.st !== 'sulk') setTimeout(()=>{ if(!B.talk && B.st === 'awake') idle(); }, 1500); });
-  setTimeout(()=>{ if(B.talk === 'speak'){ B.talk = ''; busy = false; } }, 20000);
+  B.talk = 'speak';
+  speak(String(out.say), ()=>{ if(B.talk !== 'speak') return; B.talk = ''; busy = false; B.chatUntil = performance.now() + 60000; if(B.st !== 'sulk') setTimeout(()=>{ if(!B.talk && B.st === 'awake') idle(); }, 1500); },
+    ()=>{ PB.hint(out.say); addChat('pb', out.say, {user:text, say:String(out.say), face:out.face || '发呆'}); });
+  setTimeout(()=>{ if(B.talk === 'speak'){ B.talk = ''; busy = false; } }, 30000);
 }
 
 $('chatForm').addEventListener('submit', e=>{ e.preventDefault(); const t = $('chatIn').value; $('chatIn').value = ''; converse(t); });
@@ -1121,8 +1126,8 @@ function wakeUp(){ if(B.st !== 'awake' && B.st !== 'sulk') B.st = 'awake'; const
 function say(text, face, after){
   if(rec){ try{ rec.abort(); }catch(e){} }
   ICE.last = performance.now();
-  busy = true; B.talk = 'speak'; if(face) PB.setTo(face); PB.hint(text); addChat('pb', text);
-  speak(text, ()=>{ B.talk = ''; busy = false; if(after) after(); else setTimeout(()=>{ if(!B.talk && B.st === 'awake') idle(); }, 1200); });
+  busy = true; B.talk = 'speak'; if(face) PB.setTo(face);
+  speak(text, ()=>{ B.talk = ''; busy = false; if(after) after(); else setTimeout(()=>{ if(!B.talk && B.st === 'awake') idle(); }, 1200); }, ()=>{ PB.hint(text); addChat('pb', text); });
 }
 
 function renderRems(){
@@ -1408,24 +1413,54 @@ async function mmSpeak(text){
     const vs = {voice_id:voice, speed:Math.max(.5, Math.min(2, A.rate || 1)), vol:1, pitch:0};
     const emo = MM_EMO[window.PB_face]; if(emo) vs.emotion = emo;
     const res = await fetch(MM.host + '/v1/t2a_v2', {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + MM.key},
-      body:JSON.stringify({model:MM.model, text:String(text).slice(0, 500), stream:false, voice_setting:vs, audio_setting:{sample_rate:32000, bitrate:128000, format:'mp3', channel:1}})});
-    const j = await res.json();
-    if(!res.ok || !j.data || !j.data.audio || (j.base_resp && j.base_resp.status_code)) throw new Error((j.base_resp && j.base_resp.status_msg) || ('HTTP ' + res.status));
-    const hex = j.data.audio, bytes = new Uint8Array(hex.length/2);
+      body:JSON.stringify({model:MM.model, text:String(text).slice(0, 500), stream:true, voice_setting:vs, audio_setting:{sample_rate:32000, bitrate:128000, format:'mp3', channel:1}})});
+    if(!res.ok || !res.body){ let m = 'HTTP ' + res.status; try{ const j = await res.json(); m = (j.base_resp && j.base_resp.status_msg) || m; }catch(e){} throw new Error(m); }
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '', parts = [], full = '', errMsg = '';
+    for(;;){
+      const {value, done} = await reader.read(); if(done) break;
+      buf += dec.decode(value, {stream:true});
+      let k; while((k = buf.indexOf('\n')) >= 0){
+        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if(!line) continue;
+        const js = line.startsWith('data:') ? line.slice(5).trim() : line;
+        let j; try{ j = JSON.parse(js); }catch(e){ continue; }
+        if(j.base_resp && j.base_resp.status_code){ errMsg = j.base_resp.status_msg || ('错误 ' + j.base_resp.status_code); continue; }
+        const d = j.data || {}; if(!d.audio) continue;
+        if(d.status === 2) full = d.audio; else parts.push(d.audio);
+      }
+    }
+    const hex = full || parts.join(''); if(!hex) throw new Error(errMsg || '没有拿到声音');
+    const bytes = new Uint8Array(hex.length/2);
     for(let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.substr(i*2, 2), 16);
-    if(mmAudio){ try{ mmAudio.pause(); URL.revokeObjectURL(mmAudio.src); }catch(e){} }
-    mmAudio = new Audio(URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'})));
-    await mmAudio.play();
-    $('mmStat').textContent = 'MiniMax 声音正常。';
-    return mmAudio;
-  }catch(e){
-    $('mmStat').textContent = 'MiniMax 出错了，先换回浏览器的声音：' + e.message;
-    if(e && e.name === 'NotAllowedError') PB.hint('浏览器不让它出声：点一下页面任意位置就好。');
-    return null;
-  }
+    return URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+  }catch(e){ $('mmStat').textContent = 'MiniMax 出错了，先换回浏览器的声音：' + e.message; throw e; }
+}
+function splitSay(t){
+  const raw = String(t).match(/[^。！？!?；;…\n]+[。！？!?；;…]*/g) || [String(t)];
+  const out = []; for(const s of raw){ const x = s.trim(); if(!x) continue; if(out.length && (out[out.length-1].length < 8 || x.length < 4)) out[out.length-1] += x; else out.push(x); }
+  return out.length ? out : [String(t)];
+}
+async function mmSpeakChunks(text, start, done){
+  const parts = splitSay(text), cache = [];
+  const get = i => cache[i] || (cache[i] = mmSpeak(parts[i]));
+  let url;
+  try{ url = await get(0); }catch(e){ return false; }
+  if(parts.length > 1) get(1).catch(()=>{});
+  let i = 0;
+  const play = async u => {
+    if(mmAudio){ try{ mmAudio.pause(); }catch(e){} }
+    const au = new Audio(u); mmAudio = au;
+    au.onplaying = () => start();
+    au.onended = async () => { URL.revokeObjectURL(u); i++; if(i >= parts.length) return done(); if(i + 1 < parts.length) get(i + 1).catch(()=>{}); try{ play(await get(i)); }catch(e){ done(); } };
+    au.onerror = () => done();
+    try{ await au.play(); $('mmStat').textContent = 'MiniMax 声音正常。'; }
+    catch(e){ if(e && e.name === 'NotAllowedError') PB.hint('浏览器不让它出声：点一下页面任意位置就好。'); done(); }
+  };
+  play(url);
+  return true;
 }
 $('mmTest').addEventListener('click', async ()=>{ mmRead(); if(!MM.key){ $('mmStat').textContent = '先填 MiniMax API key。'; return; } $('mmStat').textContent = '生成中……';
-  window.PB_face = '开心'; const au = await mmSpeak('你好呀，我是 Pebbo，今天过得怎么样？'); if(au){ PB.speaking = true; au.onended = ()=>{ PB.speaking = false; }; } });
+  window.PB_face = '开心'; speak('你好呀，我是 Pebbo，今天过得怎么样？', ()=>{}); });
 
 
 // ================= 不用按键 + 主动破冰 =================
