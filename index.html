@@ -192,6 +192,18 @@ body.zh .tick{letter-spacing:.02em}
     </div>
   </article>
 
+  <article class="proj" data-k="games" id="p-wuxia">
+    <div class="ph-t" data-zh="唐末武侠 ✦ 动作游戏（开发中）">Late-Tang Wuxia ✦ action game, in progress</div>
+    <p class="ph-d" data-zh="我自己在做的动作游戏，故事发生在唐朝末年的一座破败古寺里。满地红枫、静水上的石桥、守在门口的山匪——你可以用连招、翻滚和讲究时机的弹反一路打过去，被围住时还能召出一道水浪。手感参考了《恶意不息》，我正在用 Godot 一关一关地做。">My own action game, set in a crumbling temple at the end of the Tang dynasty. Autumn maples, a stone bridge over still water, bandits waiting at the gate — fight through with combos, dodges and a parry that rewards good timing, or call up a wave of water when things get crowded. The feel is inspired by No Rest for the Wicked; I'm building it in Godot, one level at a time.</p>
+    <div class="panels g-curio">
+      <div class="panel"><video class="zoom" src="img/wuxia-play.mp4" poster="img/wuxia-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Late-Tang wuxia action game gameplay"></video><span class="lab" data-zh="游玩实录">gameplay</span></div>
+      <div class="stack">
+        <div class="panel"><img class="zoom" src="img/wuxia-12.webp" alt="Stone bridge over water in the ruined temple, red maples around" loading="lazy"><span class="lab" data-zh="残寺">the ruined temple</span></div>
+        <div class="panel"><img class="zoom" src="img/wuxia-53.webp" alt="The swordsman fighting a bandit on a stone path" loading="lazy"><span class="lab" data-zh="小径上的一战">a fight on the path</span></div>
+      </div>
+    </div>
+  </article>
+
   <article class="proj" data-k="games" id="p-magic">
     <div class="ph-t" data-zh="Small Magic ✦ 摄像头手势施法游戏">Small Magic ✦ webcam spell game</div>
     <p class="ph-d" data-zh="对着摄像头比个手势，就能放魔法：火球、冰刺、狂风、闪电，还有漫画一样的大爆炸。灵感来自一个我特别喜欢的手势魔法视频，我把它做成了打开网页就能玩的版本，电脑和 iPad 都可以玩。">Make a hand sign at your webcam and cast a spell — fireballs, ice spikes, wind, lightning and a big manga-style boom. It started from a hand-magic video I loved; I turned it into something you can play right in your browser, on a laptop or an iPad.</p>
@@ -253,7 +265,7 @@ const CARDS=[
   {img:'img/pebbo-hero.webp',cap:'pebbo, my robot',zh:'Pebbo，我的机器人',go:'p-pebbo',wide:1},
   {img:'img/curio-uikit.webp',cap:'a hand-drawn ui kit',zh:'手绘 UI 组件',go:'p-curio',wide:1},
   {img:'img/gds-analytics.webp',cap:'balance, measured',zh:'用数据衡量平衡',go:'p-gds',wide:1},
-  {img:'img/curio-raven.webp',cap:'the night shop',zh:'夜里的小店',go:'p-curio',wide:1}
+  {img:'img/wuxia-31.webp',cap:'a temple at the end of the tang',zh:'唐末的一座古寺',go:'p-wuxia',wide:1}
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fan=document.getElementById('fan');
