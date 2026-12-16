@@ -164,18 +164,19 @@ body.zh .tick{letter-spacing:.02em}
 
 <section class="work" id="work" aria-label="My work">
   <div class="tags" id="tags">
-    <button type="button" class="on" data-f="all" data-zh="全部作品">my work</button><i>•</i><button type="button" data-f="ai" data-zh="AI 产品">ai product</button><i>•</i><button type="button" data-f="games" data-zh="游戏">games</button><i>•</i><button type="button" data-f="tools" data-zh="工具">tools</button>
+    <button type="button" class="on" data-f="all" data-zh="全部作品">my work</button><i>•</i><button type="button" data-f="games" data-zh="游戏">games</button><i>•</i><button type="button" data-f="ai" data-zh="AI 产品">ai product</button><i>•</i><button type="button" data-f="tools" data-zh="工具">tools</button>
   </div>
 
-  <article class="proj" data-k="ai hardware" id="p-pebbo">
-    <div class="ph-t" data-zh="Pebbo ✦ AI 陪伴机器人">Pebbo ✦ ai companion robot</div>
-    <p class="ph-d" data-zh="一个放在桌上的 AI 小伙伴，脸就是一块屏幕。它会看着你、冲你点头，还能用中文和你聊天。我希望它不只陪年轻人，也能陪独居的爸妈：提醒他们吃药、喝水，让远方的孩子随时知道家里一切都好。现在它的“脸”和“大脑”已经能在浏览器里跑起来了，下一步是把它做成真的。&lt;a href=&quot;pebbo.html&quot;&gt;把它拆开看看 →&lt;/a&gt;">A little AI buddy for your desk, with a screen for a face. It looks at you, nods back and chats in Chinese. I want it to keep parents who live alone company too — reminding them to take their medicine and drink water, and letting their kids far away know everything's okay. Its face and brain already run in the browser; next, I'm building the real thing. <a href="pebbo.html">Take it apart →</a></p>
-    <div class="links"><a href="pebbo-app/" target="_blank" rel="noopener" data-zh="在线体验 Pebbo ↗">try pebbo live ↗</a><a href="pebbo.html" data-zh="拆解页 →">teardown page →</a></div>
+  <article class="proj" data-k="games" id="p-wuxia">
+    <div class="ph-t" data-zh="曲境山门 ✦ 唐末武侠战斗原型">Mountain Gate ✦ Late-Tang Wuxia combat prototype</div>
+    <p class="ph-d" data-zh="在落叶铺满的山门前，玩家可以盯住正面的守卫，向侧面翻滚避开夹击，再回身反击。我用 Godot 4.8 制作了这段可玩的俯视角战斗原型，重点打磨多人交锋中的目标选择、动作衔接和空间判断。">At a temple gate covered in fallen leaves, you can keep your eye on the guard in front, roll sideways out of a pincer, then turn and strike back. I built this playable top-down combat prototype in Godot 4.8, focusing on target choice, move flow and spatial judgment in multi-enemy fights.</p>
+    <p class="ph-d" data-zh="我负责战斗规则、关卡布局和镜头调试，借助 AI 编程并整合现有角色与动画。石桥限制横移，前院则给了敌人包抄的空间。我抬高镜头，让玩家过桥前就能看见侧面的威胁。">I designed the combat rules, laid out the encounter and tuned the camera, using AI-assisted coding and existing character and animation assets. The narrow bridge limits sidesteps, while the courtyard gives enemies room to flank. I raised the camera so players could spot threats before crossing.</p>
+    <div class="links"><a href="wuxia-teardown.html" data-zh="交互拆解 · 锁定目标后，往哪儿躲？ →">interactive breakdown · lock-on and dodging (中文) →</a></div>
     <div class="panels g-curio">
-      <div class="panel"><a href="pebbo.html" aria-label="Open the Pebbo page"><img src="img/pebbo-hero.webp" alt="Pebbo concept render: cream robot with a mint screen face" loading="lazy"></a><span class="lab" data-zh="概念渲染图（AI 生成）">concept render (ai-generated)</span></div>
+      <div class="panel"><video class="zoom" src="img/wuxia-play.mp4" poster="img/wuxia-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Late-Tang wuxia action game gameplay"></video><span class="lab" data-zh="游玩实录">gameplay</span></div>
       <div class="stack">
-        <div class="panel"><video class="zoom" src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pebbo browser prototype following a face"></video><span class="lab" data-zh="浏览器原型">browser prototype</span></div>
-        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo-exploded.webp" alt="Exploded view of Pebbo's parts" loading="lazy" style="max-height:340px;width:auto;margin:auto"></a><span class="lab" data-zh="拆解图 →">teardown →</span></div>
+        <div class="panel"><img class="zoom" src="img/wuxia-12.webp" alt="Stone bridge over water in the ruined temple, red maples around" loading="lazy"><span class="lab" data-zh="残寺">the ruined temple</span></div>
+        <div class="panel"><img class="zoom" src="img/wuxia-53.webp" alt="The swordsman fighting a bandit on a stone path" loading="lazy"><span class="lab" data-zh="小径上的一战">a fight on the path</span></div>
       </div>
     </div>
   </article>
@@ -188,20 +189,6 @@ body.zh .tick{letter-spacing:.02em}
       <div class="stack">
         <div class="panel"><img class="zoom" src="img/curio-keepers.webp" alt="Seven shopkeepers slide" loading="lazy"><span class="lab" data-zh="七位掌柜">keepers</span></div>
         <div class="panel"><img class="zoom" src="img/curio-uikit.webp" alt="Hand-drawn UI kit slide" loading="lazy"><span class="lab" data-zh="UI 组件">ui kit</span></div>
-      </div>
-    </div>
-  </article>
-
-  <article class="proj" data-k="games" id="p-wuxia">
-    <div class="ph-t" data-zh="曲境山门 ✦ 唐末武侠战斗原型">Mountain Gate ✦ Late-Tang Wuxia combat prototype</div>
-    <p class="ph-d" data-zh="在落叶铺满的山门前，玩家可以盯住正面的守卫，向侧面翻滚避开夹击，再回身反击。我用 Godot 4.8 制作了这段可玩的俯视角战斗原型，重点打磨多人交锋中的目标选择、动作衔接和空间判断。">At a temple gate covered in fallen leaves, you can keep your eye on the guard in front, roll sideways out of a pincer, then turn and strike back. I built this playable top-down combat prototype in Godot 4.8, focusing on target choice, move flow and spatial judgment in multi-enemy fights.</p>
-    <p class="ph-d" data-zh="我负责战斗规则、关卡布局和镜头调试，借助 AI 编程并整合现有角色与动画。石桥限制横移，前院则给了敌人包抄的空间。我抬高镜头，让玩家过桥前就能看见侧面的威胁。">I designed the combat rules, laid out the encounter and tuned the camera, using AI-assisted coding and existing character and animation assets. The narrow bridge limits sidesteps, while the courtyard gives enemies room to flank. I raised the camera so players could spot threats before crossing.</p>
-    <div class="links"><a href="wuxia-teardown.html" data-zh="交互拆解 · 锁定目标后，往哪儿躲？ →">interactive breakdown · lock-on and dodging (中文) →</a></div>
-    <div class="panels g-curio">
-      <div class="panel"><video class="zoom" src="img/wuxia-play.mp4" poster="img/wuxia-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Late-Tang wuxia action game gameplay"></video><span class="lab" data-zh="游玩实录">gameplay</span></div>
-      <div class="stack">
-        <div class="panel"><img class="zoom" src="img/wuxia-12.webp" alt="Stone bridge over water in the ruined temple, red maples around" loading="lazy"><span class="lab" data-zh="残寺">the ruined temple</span></div>
-        <div class="panel"><img class="zoom" src="img/wuxia-53.webp" alt="The swordsman fighting a bandit on a stone path" loading="lazy"><span class="lab" data-zh="小径上的一战">a fight on the path</span></div>
       </div>
     </div>
   </article>
@@ -221,6 +208,19 @@ body.zh .tick{letter-spacing:.02em}
       <div class="panel"><img class="zoom" src="img/gds-analytics.webp" alt="Analytics with win rates and confidence intervals" loading="lazy"><span class="lab" data-zh="数据分析">analytics</span></div>
       <div class="panel"><img class="zoom" src="img/gds-combat.webp" alt="1,000-battle combat results" loading="lazy"><span class="lab" data-zh="战斗实验室">combat lab</span></div>
       <div class="panel"><img class="zoom" src="img/gds-dashboard.webp" alt="Dashboard" loading="lazy"><span class="lab" data-zh="总览">dashboard</span></div>
+    </div>
+  </article>
+
+  <article class="proj" data-k="ai hardware" id="p-pebbo">
+    <div class="ph-t" data-zh="Pebbo ✦ AI 陪伴机器人">Pebbo ✦ ai companion robot</div>
+    <p class="ph-d" data-zh="一个放在桌上的 AI 小伙伴，脸就是一块屏幕。它会看着你、冲你点头，还能用中文和你聊天。我希望它不只陪年轻人，也能陪独居的爸妈：提醒他们吃药、喝水，让远方的孩子随时知道家里一切都好。现在它的“脸”和“大脑”已经能在浏览器里跑起来了，下一步是把它做成真的。&lt;a href=&quot;pebbo.html&quot;&gt;把它拆开看看 →&lt;/a&gt;">A little AI buddy for your desk, with a screen for a face. It looks at you, nods back and chats in Chinese. I want it to keep parents who live alone company too — reminding them to take their medicine and drink water, and letting their kids far away know everything's okay. Its face and brain already run in the browser; next, I'm building the real thing. <a href="pebbo.html">Take it apart →</a></p>
+    <div class="links"><a href="pebbo-app/" target="_blank" rel="noopener" data-zh="在线体验 Pebbo ↗">try pebbo live ↗</a><a href="pebbo.html" data-zh="拆解页 →">teardown page →</a></div>
+    <div class="panels g-curio">
+      <div class="panel"><a href="pebbo.html" aria-label="Open the Pebbo page"><img src="img/pebbo-hero.webp" alt="Pebbo concept render: cream robot with a mint screen face" loading="lazy"></a><span class="lab" data-zh="概念渲染图（AI 生成）">concept render (ai-generated)</span></div>
+      <div class="stack">
+        <div class="panel"><video class="zoom" src="img/pebbo-proto.mp4" poster="img/pebbo-proto-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Pebbo browser prototype following a face"></video><span class="lab" data-zh="浏览器原型">browser prototype</span></div>
+        <div class="panel"><a href="pebbo.html" aria-label="See the teardown"><img src="img/pebbo-exploded.webp" alt="Exploded view of Pebbo's parts" loading="lazy" style="max-height:340px;width:auto;margin:auto"></a><span class="lab" data-zh="拆解图 →">teardown →</span></div>
+      </div>
     </div>
   </article>
 
@@ -262,12 +262,12 @@ const CARDS=[
   {img:'img/gds-combat.webp',cap:'1,000 fights, one click',zh:'一键模拟 1000 场战斗',go:'p-gds',wide:1},
   {img:'img/curio-keepers.webp',cap:'seven shopkeepers',zh:'七位掌柜',go:'p-curio',wide:1},
   {vid:'img/magic-play.mp4',poster:'img/magic-poster.webp',cap:'spells with my hands',zh:'用双手施法',go:'p-magic'},
-  {img:'img/me-cliff.webp',cap:'views i chase',zh:'我追逐的风景'},
+  {img:'img/wuxia-31.webp',cap:'a temple at the end of the tang',zh:'唐末的一座古寺',go:'p-wuxia',wide:1},
   {vid:'img/curio-play.mp4',poster:'img/curio-play-poster.webp',cap:'a shop open only at night',zh:'只在夜里营业的小店',go:'p-curio'},
-  {img:'img/pebbo-hero.webp',cap:'pebbo, my robot',zh:'Pebbo，我的机器人',go:'p-pebbo',wide:1},
-  {img:'img/curio-uikit.webp',cap:'a hand-drawn ui kit',zh:'手绘 UI 组件',go:'p-curio',wide:1},
   {img:'img/gds-analytics.webp',cap:'balance, measured',zh:'用数据衡量平衡',go:'p-gds',wide:1},
-  {img:'img/wuxia-31.webp',cap:'a temple at the end of the tang',zh:'唐末的一座古寺',go:'p-wuxia',wide:1}
+  {img:'img/curio-uikit.webp',cap:'a hand-drawn ui kit',zh:'手绘 UI 组件',go:'p-curio',wide:1},
+  {img:'img/pebbo-hero.webp',cap:'pebbo, my robot',zh:'Pebbo，我的机器人',go:'p-pebbo',wide:1},
+  {img:'img/me-cliff.webp',cap:'views i chase',zh:'我追逐的风景'}
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fan=document.getElementById('fan');
