@@ -37,6 +37,11 @@ ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;hei
 .tag{display:inline-block;font-size:13px;color:var(--soft);border:1px solid #DADDE6;border-radius:20px;padding:3px 12px;margin:0 6px 6px 0}
 .foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--panel);font-size:14px;color:var(--soft)}
 .foot a{color:var(--ink)}
+.demo{background:var(--panel);padding:18px;border-radius:18px;margin-top:24px;text-align:center}
+.demo svg{display:block;max-width:440px;width:100%;margin:auto;fill:var(--ink);font:14px system-ui}
+.demo button{background:white;color:var(--ink);border:1px solid #ced0dc;border-radius:22px;padding:9px 15px;margin:4px;cursor:pointer;font:inherit;font-size:14px}
+.demo button[aria-pressed=true]{background:var(--ink);color:white}
+.demo output{display:block;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -51,7 +56,7 @@ ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;hei
   <div class="kick mono">设计拆解 · 唐末武侠（曲境山门）</div>
   <h1>自动锁敌之后，翻滚方向交给谁？</h1>
 
-  <p class="lead">这一页只讲一个决定：在多人战斗里，系统替玩家选攻击目标，但身体往哪里躲，仍然由玩家来定。下面写清楚我定了什么、怎么验证，以及下一轮打算改什么。</p>
+  <p class="lead">我把翻滚接进了侠客的连招。侧滚后追击可以使出「断流」，完美格挡则触发「镜水」。两种反击都需要盯住对手，但侧滚还得让玩家自己挑落脚点。</p>
 
   <div class="tag">Godot 4.8</div><div class="tag">GDScript</div><div class="tag">战斗设计</div><div class="tag">镜头与交互</div>
 
@@ -62,6 +67,36 @@ ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;hei
 
   <h2>一次侧滚里的两个意图</h2>
   <p>假设我正在盯着正前方的守卫，右侧又有人挥刀。此时按住左方向键再翻滚，我想往左离开攻击范围，同时保留正前方的目标。这个瞬间，<strong>攻击对象</strong>和<strong>逃生方向</strong>是两个独立的选择。</p>
+
+  <section class="demo" aria-label="翻滚方向示意">
+    <h3>试试改变方向输入</h3>
+    <svg viewBox="0 0 320 206" aria-hidden="true" text-anchor="middle">
+      <path d="M160 54V123" stroke="#a47b26" stroke-width="2" stroke-dasharray="4 5"/>
+      <path d="M160 28l12 12-12 12-12-12Z" fill="#c9a24a"/>
+      <text x="160" y="19">锁定的守卫</text>
+      <circle cx="160" cy="126" r="12"/><path d="M160 117l5 10h-10Z" fill="white"/>
+      <g id="travel" transform="rotate(0 160 126)">
+        <path d="M140 126H65l9-7m-9 7 9 7" fill="none" stroke="#2f3557" stroke-width="2"/>
+        <circle cx="45" cy="126" r="12" fill="none" stroke="#2f3557" stroke-dasharray="3 3"/>
+      </g>
+    </svg>
+    <div role="group" aria-label="选择翻滚输入">
+      <button data-angle="0" aria-pressed="true">A 左滚</button>
+      <button data-angle="180" aria-pressed="false">D 右滚</button>
+      <button data-angle="-90" aria-pressed="false">无方向</button>
+    </div>
+    <output aria-live="polite">向左翻滚，仍锁定前方守卫。</output>
+    <small>规则示意 · 虚线圆表示落点</small>
+  </section>
+  <script>
+    const demo=document.querySelector('.demo');
+    const moves=demo.querySelectorAll('button');
+    moves.forEach((button,i)=>button.onclick=()=>{
+      moves.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      demo.querySelector('#travel').setAttribute('transform','rotate('+button.dataset.angle+' 160 126)' + (i===2?' translate(160 126) scale(.54) translate(-160 -126)':''));
+      demo.querySelector('output').textContent=['向左翻滚','向右翻滚','沿朝向的反方向后撤'][i]+'，仍锁定前方守卫。';
+    });
+  </script>
 
   <h2>我做的决定</h2>
   <div class="rule"><p><strong>让系统辅助选择攻击目标，让玩家决定身体往哪里移动。</strong></p></div>
@@ -78,7 +113,7 @@ ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;hei
   </figure>
 
   <h2>我怎么验证</h2>
-  <p>我在 Godot 4.8 中固定三名敌人的位置，用脚本依次模拟滚轮输入、目标阵亡和墙体遮挡。斗笠侠客和子龙都通过了以下测试：最近目标选择、双向循环切换、死亡后重选、中键开关，以及遮挡解除后的重新锁定。</p>
+  <p>我在 Godot 4.8 中固定三名敌人的位置，用脚本依次模拟滚轮输入、目标阵亡和墙体遮挡。斗笠侠客和子龙都通过了以下测试：最近目标选择、双向循环切换、死亡后重选、中键开关，以及墙体遮挡时解除锁定。</p>
   <p>随后用斗笠侠客做方向测试。角色向左移动时仍面向前方，触发翻滚后，实际翻滚向量指向左侧。这说明输入与朝向可以分离。</p>
   <p>这些检查只能证明逻辑正确，还不能回答一件更重要的事：高速混战时，玩家是否觉得切换自然。</p>
 
