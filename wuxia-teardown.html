@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计拆解：自动锁敌之后，翻滚方向交给谁？— 唐末武侠 · kuan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Courier+Prime&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBFBFC;--ink:#2F3557;--soft:#8A8FA8;--panel:#F1F1F4;--gold:#C9A24A;--ease:cubic-bezier(.22,1,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:Geist,"Noto Sans SC",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.mono{font-family:"Courier Prime",ui-monospace,monospace}
+.top{position:sticky;top:0;z-index:10;background:rgba(251,251,252,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--panel)}
+.top-in{max-width:760px;margin:0 auto;padding:14px clamp(20px,5vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.top-in a{text-decoration:none;color:var(--soft)}
+.top-in a:hover{color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(48px,8vw,88px) clamp(20px,5vw,40px) 96px}
+.kick{font-size:14px;color:var(--soft);margin-bottom:14px}
+h1{font-weight:500;font-size:clamp(30px,4.6vw,44px);letter-spacing:-.02em;line-height:1.2;margin-bottom:22px}
+h2{font-size:21px;font-weight:500;margin:52px 0 14px;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:500;margin:0 0 6px}
+p{margin:0 0 16px;font-size:16px}
+strong{font-weight:500}
+.lead{font-size:17px;color:var(--ink)}
+figure{margin:34px 0 8px;border-radius:18px;overflow:hidden;background:var(--panel)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--soft);margin:10px 2px 0}
+.rule{margin:44px 0 0;padding:20px 22px;border-left:3px solid var(--gold);background:#FFF9EC;border-radius:0 14px 14px 0}
+.rule p{margin:0;font-size:16px}
+ol{margin:0 0 16px 0;padding-left:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 14px 40px;font-size:16px}
+ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;font-size:13px;color:var(--soft);border:1px solid #DADDE6;border-radius:20px;padding:3px 12px;margin:0 6px 6px 0}
+.foot{margin-top:64px;padding-top:24px;border-top:1px solid var(--panel);font-size:14px;color:var(--soft)}
+.foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a href="index.html#p-wuxia">← 回到作品集 · 唐末武侠</a>
+    <span class="mono">design teardown</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kick mono">设计拆解 · 唐末武侠（曲境山门）</div>
+  <h1>自动锁敌之后，翻滚方向交给谁？</h1>
+
+  <p class="lead">这一页只讲一个决定：在多人战斗里，系统替玩家选攻击目标，但身体往哪里躲，仍然由玩家来定。下面写清楚我定了什么、怎么验证，以及下一轮打算改什么。</p>
+
+  <div class="tag">Godot 4.8</div><div class="tag">GDScript</div><div class="tag">战斗设计</div><div class="tag">镜头与交互</div>
+
+  <figure>
+    <img src="img/wuxia-lock/lofty43.webp" alt="秋日山门的桥头构图" loading="lazy">
+    <figcaption>桥头场景。桥上能横移的空间很窄，进入前院后，敌人会从侧面接近。</figcaption>
+  </figure>
+
+  <h2>一次侧滚里的两个意图</h2>
+  <p>假设我正在盯着正前方的守卫，右侧又有人挥刀。此时按住左方向键再翻滚，我想往左离开攻击范围，同时保留正前方的目标。这个瞬间，<strong>攻击对象</strong>和<strong>逃生方向</strong>是两个独立的选择。</p>
+
+  <h2>我做的决定</h2>
+  <div class="rule"><p><strong>让系统辅助选择攻击目标，让玩家决定身体往哪里移动。</strong></p></div>
+  <ol>
+    <li><strong>自动选敌。</strong>在 7.5 米内、镜头内、且与玩家之间没有墙体阻挡的有效敌人中，选最近的一个。锁定之后，另一名敌人走得更近也不会抢走目标。</li>
+    <li><strong>可见的目标标记。</strong>当前目标头顶用金色菱形标出。滚轮按敌人在屏幕上的左右顺序循环切换，中键可以关闭辅助。</li>
+    <li><strong>翻滚读取方向键。</strong>按住方向键翻滚时，按输入方向移动。没有方向输入时，角色向当前朝向的反方向后撤。</li>
+    <li><strong>保持与释放设有距离差。</strong>已锁定目标可保持到 9 米。进入与脱离相差 1.5 米，避免在距离边缘反复切换。敌人倒下、离开视野或被墙体遮挡时，系统重新搜索。</li>
+  </ol>
+
+  <figure>
+    <img src="img/wuxia-lock/lock.webp" alt="三敌测试中，右侧守卫血条下方的金色菱形表示当前目标" loading="lazy">
+    <figcaption>三敌测试画面。右侧守卫血条下方的金色菱形表示当前目标。这是脚本测试截图，不是正式演出画面。</figcaption>
+  </figure>
+
+  <h2>我怎么验证</h2>
+  <p>我在 Godot 4.8 中固定三名敌人的位置，用脚本依次模拟滚轮输入、目标阵亡和墙体遮挡。斗笠侠客和子龙都通过了以下测试：最近目标选择、双向循环切换、死亡后重选、中键开关，以及遮挡解除后的重新锁定。</p>
+  <p>随后用斗笠侠客做方向测试。角色向左移动时仍面向前方，触发翻滚后，实际翻滚向量指向左侧。这说明输入与朝向可以分离。</p>
+  <p>这些检查只能证明逻辑正确，还不能回答一件更重要的事：高速混战时，玩家是否觉得切换自然。</p>
+
+  <h2>下一轮我想改什么</h2>
+  <p>下一轮我会让三名敌人在桥头交叉移动，比较两种方案：当前的即时解除，和短暂保留目标。我会记录三件事：玩家意外丢失目标的次数、需要反向滚轮纠正的次数，以及每次翻滚是否落在预想的位置。</p>
+  <p>如果短暂保留能减少误切，还要检查它会不会让角色持续朝向墙后的敌人。</p>
+
+  <div class="foot">
+    <p style="margin:0">项目总览与战斗演示见 <a href="index.html#p-wuxia">作品集 · 唐末武侠</a>。</p>
+  </div>
+</main>
+</body>
+</html>
